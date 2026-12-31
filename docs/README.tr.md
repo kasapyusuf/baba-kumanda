@@ -2,7 +2,7 @@
 
 Eski Philips televizyonları aynı Wi-Fi ağına bağlı Android telefondan kontrol et. Kızılötesi verici, hesap veya sürekli açık bilgisayar gerekmez.
 
-[İmzalı beta sürümünü indir](https://github.com/kasapyusuf/baba-kumanda/releases/tag/v1.0.0-beta.1) · [English](../README.md) · [简体中文](README.zh-CN.md) · [Gizlilik](PRIVACY.md)
+[İmzalı beta sürümünü indir](https://github.com/kasapyusuf/baba-kumanda/releases) · [English](../README.md) · [简体中文](README.zh-CN.md) · [Gizlilik](PRIVACY.md)
 
 <p><img src="screens/remote-tr.png" width="32%" alt="Türkçe kumanda ve hızlı erişim"> <img src="screens/channels.png" width="32%" alt="Kanal arama ve iki sütunlu liste"></p>
 
@@ -14,6 +14,10 @@ Eski Philips televizyonları aynı Wi-Fi ağına bağlı Android telefondan kont
 2. Televizyon açıkken iki cihazı da güvendiğin aynı Wi-Fi ağına bağla. VPN veya misafir ağı bağlantıya engel olabilir.
 3. Dil menüsünden **Türkçe** seç. **TV ara** düğmesine dokun. TV’deki adresi kontrol edip eşleşen cihazı seç. Liste boşsa cihazın yerel IPv4 adresini elle yaz. Philips 6309 serisinde adresi **Kurulum → Ağ ayarları → Ağ ayarlarını görüntüle** bölümünde bulabilirsin.
 4. Ses düğmesini dene. **Kanallar** bölümünden istasyon ara, yıldızla veya hızlı erişimde basılı tutup sürükleyerek sırayı değiştir. TV’nin kanal sırası değişmez. Bağlantı simgesinden dili ve TV’yi değiştirebilirsin.
+
+### Kaynak koddan derlenen sürümde klavye kullanımı
+
+**Tab** ile bölüm çubuğuna geçin. **Sol** ve **Sağ** ok tuşları odağı taşır. **Home** ilk, **End** son bölüme gider. Odaktaki bölümü açmak için **Enter** veya **Boşluk** tuşuna basın. Yalnızca odağı taşımak devam eden aktarımı durdurmaz. **Sayılar** bölümünde kanal numarasını yazıp **Enter** tuşuna basın. **Esc** açık pencereyi kapatır ve odağı pencereyi açan düğmeye döndürür.
 
 ## Uyumluluk
 

@@ -28,7 +28,7 @@ python3 tests/check_project.py build/baba-kumanda-unsigned.apk
 python3 tests/ui/preview.py
 ```
 
-Open the generated HTML files in a browser using a fresh profile. They exercise the phone UI through a simulated bridge. After two seconds inspect `document.body.dataset.outcome` for `ok`. To run both checks automatically, add `--chrome /path/to/chrome` to the preview command. Test addresses and station names are fictional.
+Open the generated HTML files in a browser using a fresh profile. They exercise the phone UI through a simulated bridge. After two seconds inspect `document.body.dataset.outcome` for `ok`. To run all three checks automatically, add `--chrome /path/to/chrome` to the preview command. Test addresses and station names are fictional.
 
 For a physical test use only a TV you own or have permission to control. Verify the IP before pairing. Check volume, input selection, channel numbers, favorites, switching TVs, opening and cancelling Send, and language persistence. Test power only with the viewer’s consent. Never attach real channel exports, secrets, signed URLs or private network captures to a patch.
 

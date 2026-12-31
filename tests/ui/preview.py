@@ -14,7 +14,7 @@ out.mkdir(parents=True, exist_ok=True)
 read = lambda f: f.read_text(encoding='utf-8')
 app = read(ROOT/'app/src/main/assets/Kumanda.html')
 mock = read(HERE/'mock.js')
-for case in ['app-check','switch-check']:
+for case in ['app-check','switch-check','keyboard-check']:
     scenario = read(HERE/(case+'.js'))
     # The test bridge captures messages in memory. Final status is machine-readable.
     scenario += """

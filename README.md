@@ -2,7 +2,7 @@
 
 **An Android remote for older Philips TVs.** Use the Wi-Fi you already have to change channels, adjust the volume and keep your favorite stations within reach. No IR emitter, always-on computer or account required.
 
-[Download the signed beta](https://github.com/kasapyusuf/baba-kumanda/releases/tag/v1.0.0-beta.1) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-CN.md) · [Privacy](docs/PRIVACY.md) · [Security](SECURITY.md)
+[Download the signed beta](https://github.com/kasapyusuf/baba-kumanda/releases) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-CN.md) · [Privacy](docs/PRIVACY.md) · [Security](SECURITY.md)
 
 <p>
   <img src="docs/screens/remote.png" alt="Remote control with a row of draggable shortcuts" width="30%">
@@ -18,6 +18,10 @@
 2. Turn the TV on. Connect it and the phone to the same trusted, private Wi-Fi network. Disconnect a VPN for this session if it routes your phone’s traffic.
 3. Choose **English**, **Türkçe** or **简体中文**. Tap **Find TVs** and check the address on the TV before connecting. If discovery finds nothing, type the TV’s local IPv4 address. On the 6309 series it is in Setup → Network settings → View network settings.
 4. Start with a volume key. Open **Channels** to read the available stations. Long-press and drag a shortcut to move it, or use the edit control. Language and TV selection are available from the connection indicator.
+
+### Keyboard controls in the source build
+
+Use **Tab** to reach the section bar. **Left** and **Right** move focus, and **Home** and **End** jump to the first or last section. Press **Enter** or **Space** to open the focused section. Moving focus alone keeps an active transfer running. In **Numbers**, type a channel number and press **Enter** to tune. **Escape** closes an open dialog and returns focus to its opener.
 
 ## What works where?
 

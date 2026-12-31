@@ -26,6 +26,10 @@ require(not any(manifest.findall('uses-permission-sdk-23')), 'unexpected permiss
 require([node.tag for node in app if node.get(NS + 'exported') == 'true'] == ['activity'], 'exported components')
 require(app.get(NS + 'debuggable') != 'true', 'non-debuggable application')
 require(manifest.get('package') == 'io.github.babakumanda', 'application ID')
+version = manifest.get(NS + 'versionName')
+remote = (APP / 'assets' / 'Kumanda.html').read_text(encoding='utf-8')
+require(version and ('Baba Kumanda · ' + version + r'\n') in remote,
+        'settings and manifest version must match')
 require({f.name for f in (APP / 'assets').iterdir()} == {'Kumanda.html', 'Receiver.html'}, 'packaged pages')
 for filename in APP.rglob('*'):
     if not filename.is_file():

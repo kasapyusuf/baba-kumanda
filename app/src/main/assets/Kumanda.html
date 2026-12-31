@@ -20,7 +20,7 @@ main{max-width:472px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1
 button,input{font:inherit;color:inherit;outline:none}
 button{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
 button,input{border-radius:16px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--peach);outline-offset:1px}
+button:focus-visible,input:focus-visible,#digitDisplay:focus-visible{outline:3px solid var(--peach);outline-offset:1px}
 button:active,.pressed{filter:brightness(1.4);transform:scale(.97)}
 svg{display:block;flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
@@ -390,7 +390,7 @@ select:focus-visible{outline:2px solid var(--peach)}
 <div id="list"></div></section>
 <section id="numbers" class="view" hidden>
 <div class="filters" id="digitMode"><button data-scope="fav" class="chosen"></button><button data-scope="tv"></button></div>
-<div id="digitDisplay"><div id="digits">—</div><div id="digitName"></div></div>
+<div id="digitDisplay" role="status" aria-atomic="true" tabindex="-1"><div id="digits">—</div><div id="digitName"></div></div>
 <div class="nums" id="numkeys"></div><button class="primary" id="go" disabled></button>
 </section>
 <section id="send" class="view" hidden>
@@ -461,6 +461,7 @@ const strings = {
  TV: ['TV','TV','电视'],
  'Smart TV': ['Smart TV','Smart TV','智能电视'],
  language: ['Dil','Language','语言'],
+ sections: ['Kumanda bölümleri','Remote sections','遥控器功能区'],
  setupTitle: ['TV’ni bağla','Connect your TV','连接电视'],
  setupHelp: ['Philips TV’ni aç. Telefonun ve TV’nin aynı Wi-Fi ağına bağlı olduğundan emin ol.','Turn on your Philips TV and connect both devices to the same Wi-Fi network.','请打开飞利浦电视，并确保手机和电视连接到同一 Wi-Fi 网络。'],
  find: ['TV ara','Find TVs','搜索电视'],
@@ -808,7 +809,10 @@ function notice(message,ms=2800){
  put('toast',message);$('toast').hidden=false;
  timerId=setTimeout(()=>$('toast').hidden=true,ms);
 }
+let dialogOpener=null;
 function dialog(title){
+ // Settings can replace itself with a confirmation. Keep the original opener.
+ if($('more').hidden)dialogOpener=document.activeElement;
  cancelStrip();clearTimeout(hold);
  put('sheetTitle',title);put('sheetBody','');
  $('more').hidden=false;
@@ -818,14 +822,31 @@ function dialog(title){
  return $('sheetBody');
 }
 function close(){
- if($('sheet').contains(document.activeElement))document.activeElement.blur();
+ if($('more').hidden)return;
  $('more').hidden=true;$('app').removeAttribute('inert');
+ const opener=dialogOpener;dialogOpener=null;
+ if(!$('app').hidden&&$('app').contains(opener)&&!opener.disabled&&!opener.closest('[hidden]')){
+  opener.focus({preventScroll:true});
+ }
+}
+function keepDialogFocus(e){
+ if(e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
+ const controls=all('button:enabled,input:enabled,select:enabled',$('sheet'))
+  .filter(item=>item.getClientRects().length>0);
+ const first=controls[0],last=controls[controls.length-1];
+ if(!first)return;
+ const current=document.activeElement;
+ if(!controls.includes(current)||current===(e.shiftKey?first:last)){
+  e.preventDefault();
+  (e.shiftKey?last:first).focus();
+ }
 }
 function localeSelect(select){
  select.textContent='';
  select.setAttribute('aria-label',t('language'));
  languages.forEach((locale,i)=>{
   const option=block('option','',label[i]);option.value=locale;
+  option.lang=locale==='zh'?'zh-Hans':locale;
   select.append(option);
  });
  select.value=lang;
@@ -841,7 +862,7 @@ function settings(){
  const b=dialog(t('settings'));
  const list=document.createElement('select');localeSelect(list);
  const row=block('div','between','');row.append(block('label','',t('language')),list);
- b.append(row,block('p','sub','Baba Kumanda · 1.0.0-beta.1\n'+ip));
+ b.append(row,block('p','sub','Baba Kumanda · 1.0.0-beta.2\n'+ip));
  b.append(button(t('connection'),'tv',()=>{close();connect(ip);},'primary'));
  b.append(button(t('switchTV'),'search',()=>{
   if(pending||busy||sending||selecting){notice(t('busy'));return;}
@@ -871,7 +892,7 @@ function renderLocale(){
  document.querySelector('label[for=ip]').textContent=t('ip');
  $('ip').placeholder='IPv4';
  for(const [id,word] of Object.entries({
-  connect:'confirmIP',close:'close',power:'standby',connection:'settings',quickFind:'moveFront',
+  tabs:'sections',connect:'confirmIP',close:'close',power:'standby',connection:'settings',quickFind:'moveFront',
   quickEdit:'edit',quickStart:'jump',updateAddress:'listen',search:'search'
  })){
   $(id).setAttribute('aria-label',t(word));
@@ -1588,13 +1609,19 @@ async function transfer(listen=false){
 // Register controls only after every callback and shared state is initialized.
 const tabs=[['remote','remote'],['channels','list'],['numbers','num'],['send','send']];
 function switchTab(id){
+ const moveFocus=mode!==id&&$(mode).contains(document.activeElement);
  if(id!=='remote'){cancelStrip();editQuick(false);}
  if(mode==='send'&&id!=='send')stopTransfer();
  mode=id;
  $('app').classList.toggle('remote',id==='remote');
  $('app').classList.toggle('directory',id==='channels');
  for(const [tab] of tabs)$(tab).hidden=tab!==id;
- for(const b of all('#tabs button'))b.setAttribute('aria-selected',String(b.dataset.tab===id));
+ for(const b of all('#tabs button')){
+  const selected=b.dataset.tab===id;
+  b.setAttribute('aria-selected',String(selected));
+  b.tabIndex=selected?0:-1;
+  if(selected&&moveFocus)b.focus({preventScroll:true});
+ }
  if(id==='channels')render();
  if(id==='numbers')updateDigits();
  if(online&&id==='channels'&&Date.now()-lastSync>60000)later(100,true);
@@ -1602,9 +1629,27 @@ function switchTab(id){
 }
 for(const [name,icon] of tabs){
  const b=button(t(name),icon,()=>switchTab(name),'');
- b.dataset.tab=name;b.setAttribute('aria-controls',name);b.setAttribute('role','tab');$('tabs').append(b);
+ b.id='tab-'+name;b.dataset.tab=name;
+ b.setAttribute('aria-controls',name);b.setAttribute('role','tab');
+ $(name).setAttribute('role','tabpanel');$(name).setAttribute('aria-labelledby',b.id);
+ $('tabs').append(b);
 }
 $('tabs').setAttribute('role','tablist');
+// Move focus only. Leaving Send via automatic activation would stop the receiver.
+$('tabs').addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ const buttons=all('#tabs button');
+ const i=buttons.indexOf(e.target);
+ if(i<0)return;
+ let next;
+ if(e.key==='ArrowLeft')next=(i+buttons.length-1)%buttons.length;
+ else if(e.key==='ArrowRight')next=(i+1)%buttons.length;
+ else if(e.key==='Home')next=0;
+ else if(e.key==='End')next=buttons.length-1;
+ else return;
+ e.preventDefault();
+ buttons[next].focus();
+});
 for(const el of all('[data-ico]'))el.outerHTML=ico(el.dataset.ico);
 for(const b of all('[data-key]'))bindKey(b,b.dataset.key);
 $('ip').oninput=lockSetup;
@@ -1638,13 +1683,26 @@ $('link').oninput=()=>{stopTransfer();kindSelect(mediaKind(parseURL())?'media':'
 for(const b of all('#kind button'))b.onclick=()=>{stopTransfer();kindSelect(b.dataset.type);};
 $('cast').onclick=()=>transfer();
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){window.salonBack();return;}
- if(mode!=='numbers'||!$('more').hidden||!$('setup').hidden||e.ctrlKey||e.altKey||e.metaKey)return;
- if(/^\d$/.test(e.key))type(e.key);
- else if(e.key==='Backspace')type('del');
- else if(e.key==='Enter')$('go').click();
- else return;
+ if(e.defaultPrevented||e.isComposing)return;
+ if(e.key==='Escape'){
+  if(window.salonBack())e.preventDefault();
+  return;
+ }
+ if(!$('more').hidden){keepDialogFocus(e);return;}
+ if(mode!=='numbers'||$('app').hidden||e.ctrlKey||e.altKey||e.metaKey)return;
+ // Enter must activate the focused control, especially power and the tabs.
+ // Hardware digits move focus to the readout for an explicit Enter-to-tune.
+ if(e.key==='Enter'){
+  if(e.target!==document&&e.target!==document.body&&e.target!==$('digitDisplay'))return;
+  e.preventDefault();
+  if(!e.repeat)$('go').click();
+  return;
+ }
+ if(!/^\d$/.test(e.key)&&e.key!=='Backspace')return;
+ if(e.target.closest?.('input,textarea,select,[contenteditable]'))return;
  e.preventDefault();
+ type(e.key==='Backspace'?'del':e.key);
+ $('digitDisplay').focus({preventScroll:true});
 });
 window.salonBack=function(){
  if(!currentUI())return false;

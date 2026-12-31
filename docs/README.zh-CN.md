@@ -2,7 +2,7 @@
 
 在同一个 Wi-Fi 网络中，用安卓手机控制兼容的老款飞利浦电视。无需红外发射器、账号或持续开机的电脑。
 
-[下载已签名的测试版](https://github.com/kasapyusuf/baba-kumanda/releases/tag/v1.0.0-beta.1) · [English](../README.md) · [Türkçe](README.tr.md) · [隐私说明](PRIVACY.md)
+[下载已签名的测试版](https://github.com/kasapyusuf/baba-kumanda/releases) · [English](../README.md) · [Türkçe](README.tr.md) · [隐私说明](PRIVACY.md)
 
 <p><img src="screens/setup.png" width="32%" alt="搜索并连接电视"> <img src="screens/remote-zh.png" width="32%" alt="简体中文遥控界面"></p>
 
@@ -14,6 +14,10 @@
 2. 打开电视，让手机和电视连接到同一个可信的家庭 Wi-Fi 网络。VPN 或访客网络可能影响连接。
 3. 选择**简体中文**，点击**搜索电视**。核对电视网络设置中显示的地址，选择对应设备。如果列表为空，请手动输入电视的局域网 IPv4 地址。
 4. 先试一下音量键。你可以搜索频道、收藏电台或长按拖动快捷频道。手机上的排序不会改变电视本身的频道顺序。点击连接状态即可切换语言或电视。
+
+### 源码构建版本的键盘操作
+
+按 **Tab** 将焦点移到功能栏。用**左右方向键**移动焦点，按 **Home** 或 **End** 跳到第一项或最后一项。按 **Enter** 或**空格键**打开所选功能。仅移动焦点不会中断正在进行的传输。在**数字**页面输入频道号后按 **Enter** 换台。按 **Esc** 关闭对话框，焦点会回到打开对话框的按钮。
 
 ## 兼容性与安全
 
