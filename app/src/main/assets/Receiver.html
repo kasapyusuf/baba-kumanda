@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Baba Kumanda</title>
+  <style>
+    body { margin:0; background:#0c1220; color:#e5ebfa; font:30px/1.5 Arial,sans-serif; text-align:center }
+    .panel { width:80%; margin:12% auto 0 }
+    h1 { color:#ffc18d; font-size:40px }
+    #host { color:#a5cef8; word-wrap:break-word; font-size:36px }
+    a { display:inline-block; padding:10px 40px; background:#ffc18d; color:#101826;
+        border:4px solid #f4f7ff; border-radius:12px; font-weight:bold; text-decoration:none }
+    #open { display:none }
+  </style>
+</head>
+<body>
+<div class="panel">
+  <h1>Baba Kumanda</h1>
+  <p id="message"></p>
+  <p id="host"></p>
+  <a id="open" rel="noopener noreferrer"></a>
+</div>
+<script>
+// Old TV browsers support ES5 and XMLHttpRequest. Never auto-open an incoming URL.
+(function () {
+  var labels = {
+    tr: ['Telefonundan bir bağlantı gönder.', 'Açmak istediğin adresi kontrol et.', 'Aç', 'Telefonunda Gönder bölümünü açıp bu sayfayı yenile.'],
+    en: ['Send a link from your phone.', 'Check the destination before opening.', 'Open', 'Open Send on your phone, then reload this page.'],
+    zh: ['请从手机发送链接。', '打开前请检查目标地址。', '打开', '请在手机上打开“发送”，然后刷新此页面。']
+  }['__LANG__'];
+  var until = new Date().getTime() + 120000;
+  var message = document.getElementById('message');
+  var open = document.getElementById('open');
+  var timer;
+  message.textContent = labels[0];
+  function poll() {
+    if (new Date().getTime() >= until) { message.textContent = labels[3]; return; }
+    var req = new XMLHttpRequest();
+    var finished = false;
+    function again() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      setTimeout(poll, 1800);
+    }
+    try {
+      req.open('GET', '/poll', true);
+      req.setRequestHeader('X-Remote-Ticket', '__TICKET__');
+      req.onreadystatechange = function () {
+        if (req.readyState !== 4 || finished) return;
+        try {
+          if (req.status === 200) {
+            var data = JSON.parse(req.responseText);
+            if (typeof data.url !== 'string' || !/^https?:\/\//i.test(data.url)) return again();
+            var destination = document.createElement('a');
+            destination.href = data.url;
+            if (!destination.host || destination.host !== data.host) return again();
+            finished = true;
+            clearTimeout(timer);
+            message.textContent = labels[1];
+            document.getElementById('host').textContent = data.host;
+            open.href = data.url;
+            open.textContent = labels[2];
+            open.style.display = 'inline-block';
+            open.focus();
+            return;
+          }
+        } catch (ignored) {}
+        again();
+      };
+      timer = setTimeout(function () { again(); req.abort(); }, 5000);
+      req.send(null);
+    } catch (ignored) { again(); }
+  }
+  poll();
+}());
+</script>
+</body>
+</html>

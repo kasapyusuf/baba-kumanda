@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1220">
+<meta name="referrer" content="no-referrer">
+
+
+
+<title>Baba Kumanda · Philips</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ice:#f4f7ff;--muted:#a4b1ca;--peach:#ffc18d;--line:#313b50;--base:#0c1220;--panel:#182234;--btn:#222e44;--gap:clamp(10px,1.95vh,19px);--wheel:min(52vw,26.5vh,229px)}
+body,h1,h2,h3,p{margin:0}
+html{background:var(--base);color:var(--ice);font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at top,#192338 0%,#0d1423 52%,#0a101d 100%);font-variant-numeric:tabular-nums}
+main{max-width:472px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) clamp(15px,5vw,24px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+button,input{font:inherit;color:inherit;outline:none}
+button{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+button,input{border-radius:16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--peach);outline-offset:1px}
+button:active,.pressed{filter:brightness(1.4);transform:scale(.97)}
+svg{display:block;flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+header,.row,.between{display:flex;align-items:center}
+header,.between{justify-content:space-between}
+header{height:48px;flex:none;margin-bottom:var(--gap)}
+h1{font-size:26px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+h1 svg{width:34px;height:34px;color:var(--peach);stroke-width:1.8}
+.round{width:45px;height:45px;border-radius:50%;background:#202a3c;border:1px solid #334057}
+#power{color:#ff9b98;background:#352533;border-color:#583841;margin-left:12px}
+#connection{font-size:13px;min-height:44px;gap:8px;color:#c8d2e8}
+.dot{background:#e7b67d;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 4px #e7b67d15}
+[data-state=ok] .dot{background:#72e6bc;box-shadow:0 0 0 4px #72e6bc14}
+[data-state=off] .dot{background:#ff918b;box-shadow:0 0 0 4px #ff918b19}
+.lit svg{color:var(--peach);fill:var(--peach)}
+.view{display:flex;flex-direction:column;flex:auto;gap:var(--gap)}
+#remote{justify-content:space-evenly}
+.short{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.cap h2{font-size:14px;font-weight:600;color:#bdc8dd}
+.smallLink{color:var(--peach);font-size:14px;font-weight:600;min-height:28px;padding-left:8px}
+.short button,.key{background:linear-gradient(175deg,#263248,#1c273d);border:1px solid #ffffff0c;box-shadow:inset 0 1px 0 #ffffff05,0 3px 6px #0002}
+.short button{height:clamp(46px,6.55vh,57px);border-radius:14px;flex-direction:column;gap:2px;overflow:hidden;white-space:nowrap}
+.short b{display:block;max-width:92%;font-size:14px;letter-spacing:-.24px;overflow:hidden;text-overflow:ellipsis}
+.short small{font-size:11px;color:#9faeca;font-weight:500}
+.short button.selected{background:#3f3230;border-color:#f8be8b70;color:#ffcc9d}
+.short button.selected small{color:#ffc18d}
+.shortcuts,.media{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.shortcuts button,.media button{min-height:45px;height:clamp(48px,7.1vh,64px);padding:2px;flex-direction:column;gap:4px;border-radius:16px}
+.shortcuts span,.media span{font-size:12px;color:#c4d0e5;font-weight:500}
+.padrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rock{width:18%;max-width:72px;flex:none;background:linear-gradient(155deg,#27334a,#182236);border:1px solid #354057;box-shadow:0 5px 16px #0002;display:flex;flex-direction:column;align-items:center;border-radius:46px;overflow:hidden;height:calc(var(--wheel) * .93)}
+.rock button{flex:1;width:100%;color:#f2f5ff;min-height:39px;border-radius:22px;touch-action:none}
+.rock button:active,.ring button:active{background:#ffffff0e}
+.rock button svg{width:26px;height:26px}
+.rock label{font-size:11px;font-weight:650;color:#aab8cf;display:flex;flex-direction:column;gap:4px;align-items:center;letter-spacing:.5px;pointer-events:none}
+#vol{font-size:15px;color:#e1eafa}
+.ring{height:var(--wheel);width:var(--wheel);border-radius:50%;position:relative;box-shadow:0 7px 15px #0003, inset 0px 1px 1px #ffffff12,0 0 0 5px #10192a;border:1px solid #3b4861;background:linear-gradient(158deg,#34415b,#19243a 87%)}
+.ring button{position:absolute;width:40%;height:30%;touch-action:none;border-radius:45%}
+.ring svg{width:26px;height:26px;stroke-width:2.3}
+.up{top:0;left:30%}.down{bottom:0;left:30%}
+.ring .left,.ring .right{height:40%;width:30%;top:30%}.left{left:0}.right{right:0}
+.ring .ok{height:39%;width:39%;top:30.5%;left:30.5%;background:linear-gradient(150deg,#ffddb0,#ffaf7f);box-shadow:0 0 0 6px #182135,0 4px 15px #0006,inset 0 2px 2px #ffebcc;color:#332233;font-size:21px;font-weight:750;border-radius:50%}
+.ring .ok:active{background:var(--peach)}
+nav{display:flex;align-items:stretch;justify-content:space-evenly;gap:4px;background:#151e30;border-radius:23px;padding:6px;border:1px solid #2b3549;margin-top:var(--gap);flex:none}
+nav button{flex:1;padding:9px 2px;font-size:12px;font-weight:600;display:flex;flex-direction:column;color:#adb9cf;gap:5px}
+nav button[aria-selected=true]{color:var(--peach);background:#392f31}
+nav svg{width:22px;height:22px}
+#toast{position:fixed;bottom:calc(93px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:min(90vw,405px);background:#fff2de;color:#241f29;box-shadow:0 5px 32px #0006;border-radius:17px;padding:12px 17px;font-size:15px;font-weight:600;z-index:6;line-height:1.32;text-align:center;pointer-events:none}
+#banner{padding:12px 15px;border-radius:14px;background:#392c2f;color:#ffd3b1;line-height:1.4;font-size:14px;margin:0 0 var(--gap);gap:10px}
+#banner button{white-space:nowrap;background:#534040;min-height:42px;padding:0 12px}
+h2{font-size:24px;letter-spacing:-.6px}
+.sub{color:var(--muted);font-size:15px;line-height:1.46}
+input{display:block;background:#0c1424;border:1px solid #34415a;padding:14px 15px;width:100%;min-height:49px;min-width:0}
+input::placeholder{color:#96a4bd}
+#search{border-radius:16px;padding-left:42px}
+.search{position:relative}
+.search>svg{position:absolute;top:14px;left:13px;color:#a2afc4}
+.filters{display:flex;gap:8px;align-items:center}
+.filters button{background:#1e293d;color:#c0cbe1;padding:0 15px;min-height:39px;font-size:14px;border:1px solid #35415a;border-radius:19px}
+.filters .chosen{background:#ffca9d;border-color:transparent;color:#312330}
+#count{margin-left:auto;font-size:13px;color:var(--muted)}
+main.directory{height:100vh;height:100dvh;min-height:560px}
+#channels{min-height:0;gap:12px}
+#list{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1;height:0;min-height:140px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-content:start;grid-auto-rows:max-content;scrollbar-width:thin;scrollbar-color:#3c4b61 transparent;padding:2px}
+.tile{display:flex;position:relative;border:1px solid #344159;background:#1c273b;border-radius:18px;min-width:0;box-shadow:0 4px 11px #0002}
+.tile.selected{border-color:var(--peach);box-shadow:0 0 0 1px var(--peach);background:#3f312f;color:var(--peach)}
+.pick{display:flex;flex-direction:column;width:100%;padding:0;gap:0;min-width:0}
+.plate{display:grid;place-items:center;border-radius:16px 16px 0 0;width:100%;background:linear-gradient(155deg,#fff,#e7ecf7);overflow:hidden;height:clamp(74px,21vw,94px);padding:10px 18px}
+.plate{display:flex;align-items:center;justify-content:center}
+.caption{display:flex;align-items:center;width:100%;font-size:14px;letter-spacing:-.2px;gap:7px;height:44px;padding:0 39px 0 9px}
+.chno{font-size:12px;flex:none;background:#35435d;color:#e1e9f7;font-weight:600;min-width:22px;border-radius:7px;padding:4px 5px}
+.selected .chno{background:var(--peach);color:#302336}
+.chname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.25;text-align:left}
+.favBtn{position:absolute;right:0;bottom:0;width:40px;height:44px;color:#8494ad}
+.favBtn svg{width:19px;height:19px}
+.empty{grid-column:1/-1;padding:12px}
+.wordmark{font-weight:850;font-size:clamp(14px,4.5vw,19px);letter-spacing:-.5px;color:hsl(var(--tone),62%,31%);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#quick button{position:relative;background:linear-gradient(160deg,#fff,#e1e7f2);padding:8px 10px}
+#quick button.selected{background:#ffead7;box-shadow:0 0 0 2px var(--peach)}
+#quick small{display:none}
+#quick .wordmark{font-size:13px;color:#243756;white-space:normal}
+#go{overflow:hidden;text-overflow:ellipsis}
+#digitDisplay{min-width:0;max-width:100%}
+#numbers,#remote{min-width:0}
+@media(min-width:620px){main.directory{height:min(100dvh,950px);min-height:670px}}
+@media(max-width:360px){.caption{gap:4px;font-size:12px;padding-left:6px;padding-right:33px}.favBtn{width:35px}.chno{font-size:11px}.filters{gap:5px}}
+#numbers{justify-content:space-evenly}
+#digitDisplay{padding:12px 15px;background:#141f31;border-radius:16px;text-align:center;font-size:24px;font-weight:600;color:#ffcca4;line-height:1.2}
+#digitName{margin-top:5px;font-size:14px;color:#aabbce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nums button{height:clamp(48px,8.3vh,72px);font-size:27px;font-weight:500}
+button.primary{min-height:50px;background:var(--peach);color:#332538;font-size:16px;font-weight:700;border:0;padding:0 14px}
+button.primary:disabled{opacity:.45}
+#send{gap:14px}
+#send h2{margin-top:4px}
+.block{padding:17px;background:#182235;border:1px solid #2d394f;border-radius:20px;display:flex;flex-direction:column;gap:14px}
+label{font-weight:600;font-size:14px}
+#kind{gap:7px}
+#kind button{flex:1;font-size:14px;min-height:44px;padding:0 8px}
+#kind svg{width:20px}
+#result{color:#ffe0be;line-height:1.4;font-size:15px}
+#more{position:fixed;inset:0;background:#040914b5;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#sheet{background:#131d30;border-radius:25px 25px 0 0;border:1px solid #3a4661;border-bottom:none;display:flex;flex-direction:column;width:min(100%,472px);padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));gap:17px;max-height:90vh;overflow-y:auto;box-shadow:0 -15px 60px #04091b88}
+#sheetBody{display:flex;flex-direction:column;gap:15px;line-height:1.43}
+#sheetBody button.key{min-height:48px}
+#sheetBody .media button.key{height:64px}
+#sheetBody h3{font-size:15px;color:var(--muted)}
+#sheetBody .red{background:#ffaaa8}
+#sheetBody button>i{display:block;width:56%;height:7px;border-radius:4px}
+#sheetBody .key{padding:0 10px}
+#close{width:40px;height:40px}
+@media(max-height:730px){
+:root{--gap:10px;--wheel:min(49vw,25vh,190px)}
+main{padding-top:7px;padding-bottom:7px}header{height:43px}
+.short button{height:45px}
+nav button{padding:6px 2px}
+}
+@media(min-width:600px){main{min-height:min(100dvh,905px);padding-top:25px;padding-bottom:24px}}
+@media(max-width:355px){.cap h2{font-size:13px}.filters button{padding:0 10px}.short b{font-size:12px}#count{font-size:11px}.shortcuts span,.media span{font-size:11px}}
+
+.caption .chname{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.17;overflow-wrap:anywhere}
+#search{-webkit-appearance:none;appearance:none}
+#quick button{border:1px solid #ffffff14}
+button:disabled{cursor:default}
+#digitMode button{flex:1}#digitMode{margin-top:4px}
+@media(max-height:760px){#numbers{gap:9px}.nums button{height:clamp(43px,7.1vh,56px)}.nums{gap:7px}#digitDisplay{padding:8px 10px}}
+#phoneBox{background:#0e1829;padding:10px 12px 14px;border-radius:14px}
+#phoneBox label{font-size:13px;color:#b3c4dd}#phoneAddress{font-size:clamp(15px,4.4vw,19px);letter-spacing:.12px;font-weight:650;color:var(--peach);overflow-wrap:anywhere}
+#updateAddress{min-width:35px;min-height:35px}
+#updateAddress svg{width:19px}
+@media(max-height:690px){#send h2{display:none}#send .block{padding:13px;gap:9px}.sharing nav{margin-top:10px}}
+h1{font-size:clamp(17px,5.1vw,24px);white-space:nowrap;letter-spacing:-0.7px;gap:7px}
+h1 svg{height:28px;width:28px}
+#connection{font-size:12px}#power{margin-left:10px}
+@media(max-width:365px){h1 svg{display:none}#power{margin-left:5px}#connection{font-size:11px}}
+@media(max-width:315px){#connection span{display:none}#connection{width:28px}}
+#all{position:relative}
+#all:after{content:"";position:absolute;inset:-6px 0}
+@media(max-height:480px){:root{--wheel:max(140px,min(49vw,25vh,190px))}}
+#sheetBody .sub{overflow-wrap:anywhere}
+#list .stationCard .plate{flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(134deg,#253759,#1f2b43)}
+.stationCard .wordmark{color:#f5f8ff;font-size:clamp(13px,4vw,18px);font-weight:700;letter-spacing:-.25px;line-height:1.08}
+.stationCard .wave{display:flex;gap:3px;align-items:center;justify-content:center}
+.stationCard .wave i{display:block;width:3px;border-radius:5px;background:var(--peach)}
+.stationCard:nth-child(4n+2) .wave i,.stationCard:nth-child(4n+3) .wave i{background:#80dfca}
+.stationCard .chname{font-size:12px;color:#cbd8ed}
+.stationCard.selected .plate{background:linear-gradient(160deg,#624336,#382d39)}
+#all{min-height:36px}#all:after{inset:-3px 0}
+#remote{justify-content:space-between}
+.quickArea{min-width:0}
+.quickArea .cap{margin-bottom:5px;gap:6px}
+.quickArea .cap h2{font-size:16px;letter-spacing:-.3px;color:var(--ice)}
+#quickStart{min-height:36px;gap:3px;color:var(--peach);font-size:13px;padding:0 3px}
+#quickStart svg{width:15px;height:15px;transform:rotate(180deg)}
+#quick{--space:clamp(8px,2.5vw,12px);--card:calc((100% - 3 * var(--space))/3.32);
+ display:flex;align-items:center;gap:var(--space);min-width:0;max-width:100%;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:-3px;padding:3px 0}
+#quick::-webkit-scrollbar{display:none}
+#quick button{flex:0 0 var(--card);min-width:0;height:clamp(105px,16vh,146px);padding:0;gap:0;
+ border-radius:19px;scroll-snap-align:start;touch-action:manipulation;box-shadow:none;border:0}
+#quick button:last-child{scroll-snap-align:end}
+#quick button::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #fff2;pointer-events:none}
+#quick button.selected::after{border:2px solid var(--peach)}
+#quick button:focus-visible{outline:3px solid var(--peach);outline-offset:-3px}
+#quick button>*{pointer-events:none}
+.quickLogo,.quickMeta{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+.quickLogo{flex:1 1 0;min-height:0;padding:clamp(8px,2.75vw,13px)}
+#quick .wordmark{font-size:clamp(13px,4vw,17px);line-height:1.14;max-width:100%;white-space:normal;-webkit-line-clamp:3}
+.quickMeta{flex:none;gap:5px;height:clamp(32px,4.7vh,40px);padding:1px 6px 2px;background:#202d44;color:var(--ice);font-size:clamp(12px,3.4vw,14px);letter-spacing:-.25px;font-weight:650}
+.quickNo{flex:none;font-size:.9em;font-weight:700;color:#d9e6fb;min-width:18px;padding:3px 4px;border-radius:6px;background:#ffffff16}
+.quickName{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.1;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+#quick .selected .quickMeta{background:var(--peach);color:#2d2130}
+#quick .selected .quickNo{color:#302336;background:#44230d1f}
+#quick #youtube{background:linear-gradient(160deg,#fff,#f4f1f5)}
+#youtube svg{width:78%;height:100%;max-width:64px;stroke:none}
+#youtube .quickMeta{font-size:clamp(13px,3.8vw,16px);font-weight:750;letter-spacing:-.4px}
+#quick #youtube[aria-busy=true]{opacity:.63}
+@media(max-height:730px){
+ #quick button{height:clamp(84px,16vh,111px);border-radius:16px}
+ .quickLogo{padding:7px 10px}
+ .quickMeta{height:31px}
+ #quick .wordmark{-webkit-line-clamp:2}
+}
+@media(max-width:359px){
+ .quickArea .cap h2{font-size:14px}
+ #quickStart,#all{font-size:12px;padding:0;gap:1px}
+ .quickMeta{gap:3px;padding:0 4px 1px}
+ .quickNo{min-width:15px;padding:2px 3px}
+}
+#quickBar,#quickMoving{height:38px;white-space:nowrap}
+#quickEdit{width:37px;height:38px;color:var(--peach)}
+#quickEdit svg{height:17px;width:17px}
+#quickReset,#quickDone{min-height:36px;padding:0 8px;font-size:14px}
+#quickReset{color:#d5dded}
+#quickDone{background:var(--peach);color:#2e2132;border-radius:13px;padding:0 14px}
+#quickArea.editing #quickTitle{color:var(--peach);font-size:15px}
+#quickArea.editing #youtube{opacity:.56}
+#quickArea.editing #quick button.chosenToMove::after{border:3px solid #77f4c4}
+#quickArea.editing .chosenToMove .quickMeta{color:#10282d;background:#77f4c4}
+#quickArea.editing .chosenToMove .quickNo{color:#10282d;background:#122c2f1f}
+#quickMoving{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px;color:#83f6cd;font-size:15px;font-weight:650}
+#movingName{overflow:hidden;text-overflow:ellipsis}
+#movingRank{color:var(--ice);font-size:14px}
+#quick button:active{transform:none;filter:brightness(1.1)}
+#quick.sorting{scroll-snap-type:none;overflow-anchor:none}
+#quick.sorting button{filter:none;transition:transform .14s ease-out}
+#quick.sorting .carried{z-index:2;transition:none;box-shadow:0 5px 14px #030915aa}
+#quick.sorting .carried::after{border:3px solid #77f4c4}
+#quick.sorting .carried .quickMeta{color:#10282d;background:#77f4c4}
+#quick.sorting .carried .quickNo{color:#10282d;background:#122c2f1f}
+@media(prefers-reduced-motion:reduce){#quick.sorting button{transition:none}}
+@media(max-width:375px){
+ #quickBar{gap:2px}
+ #quickBar #quickStart{gap:1px;font-size:12px;padding:0 1px}
+ #quickBar #all{padding:0;gap:1px}
+ #quickArea.editing #quickTitle{font-size:13px}
+ #quickReset,#quickDone{font-size:13px;padding:0 7px}
+}
+#quickFind{background:#253448;color:#ffcb9e;height:36px;padding:0 10px;gap:6px;font-size:14px;border-radius:12px}
+#quickFind svg{width:16px;height:16px}
+#quickQuery{padding-left:44px}
+#quickMatches{height:clamp(132px,39vh,360px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
+#quickMatches button{justify-content:flex-start;padding:7px 8px;width:100%;min-height:52px;border-radius:12px;gap:11px;font-size:15px}
+#quickMatches button:nth-child(odd){background:#1d2a40}
+#quickMatches button:disabled{opacity:.65}
+#quickMatches .matchLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quickMatches .matchIndex{min-width:38px;color:#c0cfe5;font-size:13px;background:#30415a;padding:4px 5px;border-radius:8px}
+#quickMatches .matchEnd{margin-left:auto;font-size:13px;color:var(--peach);white-space:nowrap}
+#quickMatches .matchEnd svg{width:18px;height:18px}
+#quickMatches p{padding:12px 7px}
+#quickHelp{font-size:14px}
+@media(max-width:375px){#quickFind{padding:0 6px;gap:4px;font-size:13px}}
+@media(max-width:319px){
+ #quickBar #quickStart svg,#quickFind svg{display:none}
+ #quickBar #all{font-size:11px}
+ #quickBar #quickEdit{width:31px}
+ #quickBar #quickTitle{font-size:13px}
+}
+@media(max-height:480px){#quickHelp{display:none}#quickMatches{height:clamp(96px,38vh,175px)}}
+/* First-run picker, also used when switching TVs. */
+#setup{max-width:448px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 23px calc(28px + env(safe-area-inset-bottom,0px));min-height:100vh}
+#setup header{height:auto;margin-bottom:0;gap:10px}
+#setup .hero{display:block;width:min(66vw,242px);height:auto;margin:clamp(28px,7vh,68px) auto clamp(22px,5vh,38px);stroke:none}
+#setup h2{font-size:clamp(27px,7.6vw,34px);letter-spacing:-.045em;line-height:1.12}
+#setup .sub{line-height:1.5;margin:13px 0 21px;font-size:16px}
+#setup button{min-height:49px;width:100%}
+#setup .split{display:flex;gap:10px;align-items:center;margin:20px 0;color:var(--muted);font-size:13px}
+.split:before,.split:after{content:'';height:1px;background:var(--line);flex:1}
+#setup .row{gap:9px;margin-top:9px}
+#setup #connect{width:52px;flex:none;border:1px solid #415778}
+#setup #connect:not(:disabled){color:var(--peach)}
+#setup #connect:disabled{opacity:.5}
+#setup #discover svg{width:21px}
+#setup #found button{justify-content:space-between;padding:10px 14px;margin:9px 0}
+#setup .hint{color:var(--muted);font-size:14px;line-height:1.5;margin-top:13px}
+#setup #setupState{color:#ffd5b0;line-height:1.5;margin-top:12px;font-size:15px}
+#setup #cancelSetup{color:var(--peach);margin-top:10px}
+select{max-width:100%;min-height:44px;padding:7px 10px;background:#1e2b41;border:1px solid #38475d;color:var(--ice);border-radius:13px;font:inherit;font-size:14px}
+select:focus-visible{outline:2px solid var(--peach)}
+#sheetBody .sub{white-space:pre-line}
+#sheetBody .redText{color:#ffa9a5}
+#sheetBody .primary{width:100%}
+#sheet{max-height:92vh;overflow-y:auto}
+#remote .shortcuts button,#remote .media button,#sheetBody .media button{min-width:0}
+.shortcuts span,.media span{line-height:1.13;max-width:100%;overflow-wrap:anywhere}
+#quick .quickLogo,.plate{background:linear-gradient(140deg,hsl(var(--tint,206),40%,33%),hsl(var(--tint,206),37%,21%))}
+#quick .quickLogo .wordmark,.plate .wordmark{color:#f8fbff;font-size:clamp(21px,6vw,32px);line-height:1.14;letter-spacing:-.04em;font-weight:750;white-space:nowrap}
+#quick #youtube .quickLogo{background:linear-gradient(140deg,#a64250,#6d243b);color:#fff}
+#quick #youtube svg{width:38px;height:38px;stroke:currentColor;stroke-width:1.6}
+#quick .selected .quickLogo,.selected .plate{background:linear-gradient(140deg,#975635,#613b38)}
+#quick .quickLogo,#quick button{min-height:0}
+.quickName{max-width:100%}
+#cast,#go{overflow-wrap:anywhere}
+#count{white-space:nowrap}
+#quick .moreChannels{flex:1 0 56%;padding:4px 8px;background:#212e45;color:var(--ice);white-space:normal;line-height:1.3}
+#quickBar .row{min-width:0}
+#quickTitle{overflow:hidden;text-overflow:ellipsis}
+#connection{margin-left:6px}
+#setup #setupState:empty{display:none}
+#send .block{gap:12px}
+#send .sub{font-size:14px}
+#toast{overflow-wrap:anywhere}
+@media(max-height:670px){#setup .hero{width:140px;margin:18px auto}#setup .sub{font-size:14px;margin:9px 0 15px}#setup .split{margin:13px 0}}
+@media(max-width:375px){#setup{padding-left:16px;padding-right:16px}#setup h1 svg{display:none}#setup select{padding:7px 5px}#filters button{padding:0 10px;font-size:13px}#sheetBody .media button.key{padding:0 2px}#sheetBody .media button.key span{font-size:11px}#quickTitle{font-size:14px}}
+
+#fallback{animation:delayFallback 2.5s step-end}
+@keyframes delayFallback{from{visibility:hidden}to{visibility:visible}}
+
+</style></head><body>
+<div id="fallback" role="alert" style="margin:15vh auto;padding:24px;line-height:1.6;max-width:420px">
+ <h1>Baba Kumanda</h1>
+ <p lang="tr">Android System WebView’i güncelle ve uygulamayı tekrar aç.</p>
+ <p lang="en">Update Android System WebView, then reopen this app.</p>
+ <p lang="zh-Hans">请更新 Android System WebView 后重新打开应用。</p>
+</div>
+
+<section id="setup" hidden>
+ <header><h1><i data-ico="dawn"></i>Baba Kumanda</h1><select id="language"></select></header>
+ <svg class="hero" aria-hidden="true" viewBox="0 0 248 140">
+  <defs>
+   <linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#4570a5"/><stop offset="1" stop-color="#142944"/></linearGradient>
+   <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe6ad"/><stop offset="1" stop-color="#fc9461"/></linearGradient>
+   <clipPath id="display"><rect x="17" y="10" width="194" height="106" rx="6"/></clipPath>
+  </defs>
+  <path d="M53 116 42 129H55l9-13m116 0 10 13h-13l-9-13" fill="#5c789b"/>
+  <rect x="12" y="5" width="204" height="116" rx="11" fill="#34516c" stroke="#7692af"/>
+  <g clip-path="url(#display)">
+   <path fill="url(#sky)" d="M17 10h194v106H17z"/>
+   <circle cx="106" cy="73" r="37" fill="url(#sun)"/>
+   <path fill="#33456b" d="m17 82 40-17 54 29 48-25 56 14v34H17"/>
+   <path fill="#24395c" d="m17 74 71 25 64-17 68 21v17H17"/>
+   <path fill="#152844" d="M17 98 77 88l47 15 52-11 43-24 2 52H17"/>
+   <path d="M39 34h3m19 8h1m78-14h2m-21 1h1" stroke="white" stroke-width="2"/>
+  </g>
+  <g transform="rotate(13 207 89)">
+   <rect x="185" y="44" width="47" height="90" fill="#172339" stroke="#9cb2ce" stroke-width="2" rx="12"/>
+   <circle cx="208.5" cy="81" r="16" fill="#354968"/>
+   <circle cx="208.5" cy="81" r="7" fill="#ffb888"/>
+   <path stroke-width="4" stroke="#7491b0" d="M196 107h8m9 0h8m-15 18h5"/>
+   <path stroke="#ffb888" stroke-width="3" d="M205 51h7"/>
+  </g>
+  <path d="M172 49q6-11 18-12m-27 8q10-18 26-17m-35 13q12-24 36-23" stroke="#9ce8d7" stroke-width="3.5"/>
+ </svg>
+ <h2 id="setupTitle"></h2><p class="sub" id="setupHelp"></p>
+ <button id="discover" class="primary"><i data-ico="search"></i><span></span></button>
+ <p id="setupState" role="status"></p>
+ <div id="found"></div>
+ <div class="split" id="or"></div>
+ <label for="ip"></label>
+ <div class="row">
+  <input id="ip" dir="ltr" inputmode="url" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="15">
+  <button id="connect" class="key" disabled><i data-ico="right"></i></button>
+ </div>
+ <p class="hint" id="setupHint"></p>
+ <button id="cancelSetup" hidden></button>
+</section>
+
+<main id="app" class="remote" hidden>
+<header><h1><i data-ico="dawn"></i>Baba Kumanda</h1>
+<div class="row"><button id="connection" data-state="wait" aria-label=""><i class="dot"></i><span></span></button><button class="round" id="power" aria-label=""><i data-ico="power"></i></button></div></header>
+<div id="banner" class="between" hidden><span id="bannerText"></span><button id="retry"></button></div>
+<section id="remote" class="view">
+<div class="quickArea" id="quickArea">
+ <div class="cap" id="quickBar">
+  <div class="row"><button id="quickFind" aria-label="" hidden><i data-ico="search"></i></button><h2 id="quickTitle"></h2><button id="quickEdit" aria-label="" aria-controls="quick" title=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.8-1L21 6.8a2.3 2.3 0 0 0 0-3.2l-.6-.6a2.3 2.3 0 0 0-3.2 0L5 15.2 4 20Z"/></svg></button></div>
+  <button id="quickStart" aria-label="" hidden><i data-ico="next"></i></button>
+  <button class="smallLink" id="all"><i data-ico="next"></i></button>
+  <button id="quickReset" hidden></button>
+  <button id="quickDone" hidden></button>
+ </div>
+ <div id="quickMoving" hidden><span id="movingName"></span><span id="movingRank"></span></div>
+ <div class="short" id="quick" role="group" aria-labelledby="quickTitle"></div>
+</div>
+<div class="shortcuts" id="navkeys"></div>
+<div class="padrow">
+<div class="rock" id="volume"><button data-key="VolumeUp" aria-label=""><i data-ico="plus"></i></button><label><span id="volLabel"></span><span id="vol">—</span></label><button data-key="VolumeDown" aria-label=""><i data-ico="minus"></i></button></div>
+<div class="ring"><button class="up" data-key="CursorUp" aria-label=""><i data-ico="up"></i></button><button class="right" data-key="CursorRight" aria-label=""><i data-ico="right"></i></button><button class="down" data-key="CursorDown" aria-label=""><i data-ico="down"></i></button><button class="left" data-key="CursorLeft" aria-label=""><i data-ico="left"></i></button><button class="ok" data-key="Confirm">OK</button></div>
+<div class="rock"><button data-key="ChannelStepUp" aria-label=""><i data-ico="up"></i></button><label id="chLabel"></label><button data-key="ChannelStepDown" aria-label=""><i data-ico="down"></i></button></div>
+</div>
+<div class="media" id="mediakeys"></div>
+</section>
+<section id="channels" class="view" hidden>
+<div class="search"><i data-ico="search"></i><input id="search" type="search" placeholder="" autocomplete="off" aria-label=""></div>
+<div class="filters" id="filters"><button data-filter="fav" class="chosen"></button><button data-filter="tv"></button><button data-filter="radio"></button><span id="count"></span></div>
+<div id="list"></div></section>
+<section id="numbers" class="view" hidden>
+<div class="filters" id="digitMode"><button data-scope="fav" class="chosen"></button><button data-scope="tv"></button></div>
+<div id="digitDisplay"><div id="digits">—</div><div id="digitName"></div></div>
+<div class="nums" id="numkeys"></div><button class="primary" id="go" disabled></button>
+</section>
+<section id="send" class="view" hidden>
+<h2></h2>
+<div class="block">
+<label for="link"></label><input type="url" placeholder="https://…" autocomplete="off" autocapitalize="none" spellcheck="false" id="link" maxlength="1600">
+<div class="filters" id="kind"><button data-type="page" class="chosen"><i data-ico="globe"></i></button><button data-type="media"><i data-ico="play"></i></button></div>
+<div id="phoneBox">
+<div class="between"><label></label><button id="updateAddress" aria-label=""><i data-ico="reset"></i></button></div>
+<div id="phoneAddress" role="status"></div>
+</div><p id="tip" class="sub"></p><button class="primary" id="cast"><i data-ico="send"></i></button>
+<div role="status" id="result" hidden></div>
+</div>
+<p class="sub"></p>
+</section>
+<nav id="tabs"></nav>
+</main>
+<div id="toast" hidden role="status"></div>
+<div id="more" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="between"><h2 id="sheetTitle"></h2><button id="close" class="round" aria-label=""><i data-ico="close"></i></button></div><div id="sheetBody"></div></div></div>
+<script>'use strict';
+(function(){
+const drawings={
+ dawn:'<path d="M2 15h20M5 19h14M9 22h6M3 14a9 9 0 0 1 18 0"/><path d="M7 14a5 5 0 0 1 10 0Z" fill="currentColor" stroke="none"/>',
+ power:'<path d="M12 2v9M6 5a9 9 0 1 0 12 0"/>',
+ star:'<path d="m12 2 3.1 6.3 7 1-5.1 5 1.2 7L12 18l-6.2 3.3 1.2-7-5.1-5 7-1z"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',next:'<path d="m9 7 5 5-5 5"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ send:'<path d="M21 3 3 10l7.5 3 3 8L21 3Zm0 0L10.5 13"/>',
+ tv:'<rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/>',
+ remote:'<rect x="6" y="1.9" width="12" height="20.2" rx="4"/><circle cx="12" cy="9" r="3"/><path d="M10 15h.1M14 15h.1M10 18h.1M14 18h.1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ play:'<path d="M6 4v16l13-8Z"/>',pp:'<path d="M3 4v16l10-8Z" fill="currentColor"/><path d="M17 5v14M21 5v14" stroke-width="2.3"/>',
+ list:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ num:[5,12,19].map(y=>[5,12,19].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.7" stroke="none" fill="currentColor"/>').join('')).join(''),
+ back:'<path d="M4 9h10a6 6 0 0 1 0 12h-2M10 3 4 9l6 6"/>',
+ home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+ menu:'<path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+ mute:'<path d="M3 9v6h4l5 4V5L7 9H3zm13 1 5 5m0-5-5 5"/>',
+ sound:'<path d="M3 9v6h4l5 4V5L7 9H3zm13 0a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>',
+ src:'<path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2M2 12h13m-4-4 4 4-4 4"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ erase:'<path d="M3 12 9 4h12v16H9l-6-8zm9-3 6 6m0-6-6 6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>',
+ stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
+ rewind:'<path d="M12 5v14l-9-7 9-7Zm9 0v14l-9-7 9-7Z"/>',
+ ff:'<path d="M3 5v14l9-7-9-7Zm9 0v14l9-7-9-7Z"/>',
+ reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>',
+ bulb:'<path d="M9 18h6m-5 3h4M9 15q0-1-2-3a6.5 6.5 0 1 1 10 0q-2 2-2 3"/>',
+ subs:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5 12h4m3 0h7M5 16h7m3 0h4"/>'
+};
+const ico=id=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+drawings[id]+'</svg>';
+
+const $=id=>document.getElementById(id),all=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
+const button=(name,icon,fn,cls='key')=>{
+ const b=document.createElement('button');b.type='button';b.className=cls;
+ if(icon)b.innerHTML=ico(icon);
+ if(name){let s=document.createElement('span');s.textContent=name;b.appendChild(s);}
+ if(fn)b.onclick=fn;return b;
+};
+const put=(id,t)=>$(id).textContent=t;
+
+// Every user-visible string is local. The device locale is the initial default.
+const languages = ['tr', 'en', 'zh'];
+const label = ['Türkçe', 'English', '简体中文'];
+const strings = {
+ Confirm: ['Onayla','OK','确定'],
+ TV: ['TV','TV','电视'],
+ 'Smart TV': ['Smart TV','Smart TV','智能电视'],
+ language: ['Dil','Language','语言'],
+ setupTitle: ['TV’ni bağla','Connect your TV','连接电视'],
+ setupHelp: ['Philips TV’ni aç. Telefonun ve TV’nin aynı Wi-Fi ağına bağlı olduğundan emin ol.','Turn on your Philips TV and connect both devices to the same Wi-Fi network.','请打开飞利浦电视，并确保手机和电视连接到同一 Wi-Fi 网络。'],
+ find: ['TV ara','Find TVs','搜索电视'],
+ or: ['veya','or','或'],
+ ip: ['TV’nin IP adresi','TV IP address','电视 IP 地址'],
+ ipHint: ['TV’de Ağ ayarları → Ağ ayarlarını görüntüle bölümüne bak. Yalnızca JointSPACE v1 desteklenir.','On the TV, check Network settings → View network settings. Requires JointSPACE v1.','在电视上打开“网络设置 → 查看网络设置”。仅支持 JointSPACE v1。'],
+ confirmIP: ['Bu TV’ye bağlan','Connect to this TV','连接此电视'],
+ searching: ['Aynı ağdaki TV’ler aranıyor…','Looking for TVs on this network…','正在搜索此网络中的电视…'],
+ found: ['Adresi kontrol edip TV’ni seç.','Check the address and select your TV.','请核对地址并选择电视。'],
+ none: ['TV bulunamadı. TV’nin IP adresini yazmayı dene.','No TVs found. Try entering the TV’s IP address.','未找到电视。请尝试输入电视的 IP 地址。'],
+ wait: ['Bağlanıyor…','Connecting…','正在连接…'],
+ wifi: ['Telefonu TV ile aynı Wi-Fi ağına bağla.','Connect the phone to the TV’s Wi-Fi network.','请将手机与电视连接到同一 Wi-Fi 网络。'],
+ invalid: ['Aynı ağdaki TV’nin yerel IPv4 adresini gir.','Enter your TV’s local IPv4 address on this network.','请输入此网络中的电视局域网 IPv4 地址。'],
+ offline: ['TV’ye ulaşılamıyor. TV’yi ve Wi-Fi bağlantısını kontrol et.','TV unreachable. Check power and Wi-Fi.','无法连接电视。请检查电源和 Wi-Fi。'],
+ unsupported: ['TV bu özelliği desteklemiyor olabilir.','This TV may not support this feature.','此电视可能不支持该功能。'],
+ busy: ['Önceki işlem tamamlanıyor.','Finishing the previous action.','正在完成上一步操作。'],
+ url: ['Herkese açık bir web adresi gir.','Enter a public web address.','请输入公开网页地址。'],
+ failed: ['İşlem doğrulanamadı. TV’yi ve bağlantıyı kontrol et.','Could not confirm the action. Check the TV and connection.','未能确认操作。请检查电视和网络连接。'],
+ ok: ['TV bağlı','Connected','已连接'],
+ off: ['Çevrimdışı','Offline','未连接'],
+ settings: ['Bağlantı ve ayarlar','Connection & settings','连接与设置'],
+ retry: ['Tekrar dene','Retry','重试'],
+ connection: ['Yeniden bağlan','Reconnect','重新连接'],
+ switchTV: ['Başka TV seç','Switch TV','切换电视'],
+ forget: ['TV’yi unut','Forget TV','忘记此电视'],
+ forgetInfo: ['Bu TV’nin adresi ve bu TV için kaydettiğin favoriler ve kısayollar silinecek.','This removes the address, favorites and shortcuts for this TV only.','仅清除此电视的地址、手机收藏和快捷顺序。'],
+ refresh: ['Kanalları yenile','Refresh channels','刷新频道'],
+ resetStars: ['Yerel favorileri sıfırla','Reset phone favorites','重置手机收藏'],
+ local: ['Yıldızlar ve kısayollar bu telefonda saklanır. TV’deki sıralama değişmez.','Stars and shortcuts are saved on this phone. The TV’s channel order stays the same.','收藏与快捷方式只保存在手机上，不会更改电视的频道顺序。'],
+ cancel: ['Vazgeç','Cancel','取消'],
+ reset: ['Sıfırla','Reset','重置'],
+ done: ['Bitti','Done','完成'],
+ close: ['Kapat','Close','关闭'],
+ standby: ['Beklemeye al','Standby','待机'],
+ standbyTitle: ['TV beklemeye alınsın mı?','Put TV in standby?','让电视进入待机模式？'],
+ standbyHelp: ['Tekrar açmak için TV’nin kendi kumandası gerekebilir.','You may need the original remote to turn the TV on again.','重新开机时可能需要原装遥控器。'],
+ sent: ['Komut gönderildi.','Command sent.','命令已发送。'],
+ quickTitle: ['Hızlı erişim','Shortcuts','快捷频道'],
+ edit: ['Sırayı düzenle','Reorder shortcuts','调整快捷顺序'],
+ jump: ['Başa','Top','开头'],
+ pickPlace: ['Yer seç','Place','选位置'],
+ pickChannel: ['Kanal seç','Choose','选频道'],
+ editSteps: ['Önce kanalı, sonra yeni yerini seç.','Pick a channel, then its new position.','先选频道，再选新位置。'],
+ moveFront: ['Öne al','Move up','置顶'],
+ moveHelp: ['Kanal ilk sıraya gelir. Yayın değişmez.','Move a channel to the front without changing the TV’s channel.','移到首位，不会切换电视当前频道。'],
+ changed: ['Liste yenilendi. Kanalı tekrar seç.','List changed. Choose the channel again.','列表已更新，请重新选择频道。'],
+ first: ['En önde','First','已置顶'],
+ empty: ['Eşleşen kanal yok.','No matching channels.','没有匹配的频道。'],
+ resetQuick: ['Kısayollar sıfırlansın mı?','Reset shortcuts?','重置快捷顺序？'],
+ noSave: ['Kaydedilemedi.','Could not save.','无法保存。'],
+ restored: ['Sıralama sıfırlandı.','Original order restored.','已恢复默认顺序。'],
+ resetHelp: ['Sadece telefondaki kısayolların sırası sıfırlanır.','Only this phone’s shortcut order will be reset.','仅重置此手机的快捷顺序。'],
+ pinned: ['YouTube başta sabit.','YouTube stays first.','YouTube 固定在首位。'],
+ selectHelp: ['Yeni yerine dokun. En öne almak için YouTube’u seç.','Tap a position, or YouTube to move to the front.','轻点新位置，或点 YouTube 移到首位。'],
+ hold: ['Basılı tutup sağa veya sola sürükle.','Hold and drag left or right.','长按并左右拖动。'],
+ position: ['{0}. sıra','Position {0}','第 {0} 位'],
+ remote: ['Kumanda','Remote','遥控'],
+ channels: ['Kanallar','Channels','频道'],
+ numbers: ['Sayılar','Numbers','数字'],
+ send: ['Gönder','Send','发送'],
+ vol: ['SES','VOL','音量'],
+ ch: ['KANAL','CH','频道'],
+ VolumeUp: ['Sesi artır','Volume up','增大音量'],
+ VolumeDown: ['Sesi azalt','Volume down','减小音量'],
+ ChannelStepUp: ['Sonraki kanal','Next channel','下一频道'],
+ ChannelStepDown: ['Önceki kanal','Previous channel','上一频道'],
+ CursorUp: ['Yukarı','Up','上'],
+ CursorDown: ['Aşağı','Down','下'],
+ CursorLeft: ['Sol','Left','左'],
+ CursorRight: ['Sağ','Right','右'],
+ Back: ['Geri','Back','返回'],
+ Home: ['Ana ekran','Home','主页'],
+ Source: ['Kaynak','Source','信号源'],
+ Options: ['Seçenekler','Options','选项'],
+ Mute: ['Sessiz','Mute','静音'],
+ Unmute: ['Sesi aç','Unmute','取消静音'],
+ PlayPause: ['Oynat','Play','播放'],
+ More: ['Diğer','More','更多'],
+ Rewind: ['Geri sar','Rewind','快退'],
+ FastForward: ['İleri sar','Forward','快进'],
+ Stop: ['Durdur','Stop','停止'],
+ Info: ['Bilgi','Info','信息'],
+ Subtitle: ['Altyazı','Subtitles','字幕'],
+ Red: ['Kırmızı','Red','红色'],
+ Green: ['Yeşil','Green','绿色'],
+ Yellow: ['Sarı','Yellow','黄色'],
+ Blue: ['Mavi','Blue','蓝色'],
+ Adjust: ['Görüntü ve ses ayarları','Picture & sound','图像与声音'],
+ Find: ['TV kanal listesi','TV channel list','电视频道列表'],
+ smart: ['TV’nin ana menüsünde Smart TV’yi oklarla seçip OK’ye bas.','Use the arrows to highlight Smart TV on the TV’s Home screen, then press OK.','在电视主页上用方向键选中 Smart TV，然后按 OK。'],
+ launch: ['YouTube açılıyor…','Opening YouTube…','正在打开 YouTube…'],
+ running: ['YouTube çalışıyor.','YouTube is running.','YouTube 正在运行。'],
+ fav: ['Favoriler','Favorites','收藏'],
+ tv: ['TV','TV','电视'],
+ radio: ['Radyo','Radio','广播'],
+ search: ['Kanal adı veya numarası','Channel name or number','频道名称或号码'],
+ noChannels: ['Kanal listesi alınamadı. TV yayınını açıp tekrar dene veya Sayılar’ı kullan.','No channel list. Switch to TV, then retry or use Numbers.','无法获取频道列表。请切换到电视直播后重试，或使用数字键。'],
+ starHint: ['TV listesindeki yıldıza dokunarak favori ekle.','Tap a channel’s star to add it to favorites.','轻点频道旁的星标即可收藏。'],
+ add: ['Favorilere ekle','Add to favorites','添加收藏'],
+ remove: ['Favorilerden çıkar','Remove from favorites','取消收藏'],
+ tvNo: ['TV numarası','TV number','频道号码'],
+ favNo: ['Favori sırası','Favorite #','收藏序号'],
+ numHint: ['Kanal numarasını yaz','Enter a channel number','输入频道号码'],
+ favHint: ['Favori sırasını yaz','Enter a favorite position','输入收藏序号'],
+ missing: ['Bu numara listede yok.','Number not in list.','列表中无此号码。'],
+ go: ['Kanala geç','Tune in','切换频道'],
+ digitSend: ['Rakamları gönder','Send digits','发送数字'],
+ clear: ['Temizle','Clear','清除'],
+ erase: ['Son rakamı sil','Delete last digit','删除末位'],
+ tuneFailed: ['Geçiş doğrulanamadı. TV’de LIST → Tümü’nü kontrol et.','Could not confirm the channel. Check LIST → All on the TV.','未能确认频道。请在电视上检查“列表 → 全部”。'],
+ tuneSource: ['Önce TV’de canlı yayını aç.','Switch to live TV first.','请先切换到电视直播。'],
+ opening: ['{0} açılıyor…','Tuning to {0}…','正在切换到 {0}…'],
+ cast: ['TV’ye gönder','Send to TV','发送到电视'],
+ link: ['Bağlantı','Link','链接'],
+ page: ['Web sayfası','Web page','网页'],
+ media: ['Foto / video','Photo / video','图片或视频'],
+ address: ['Telefon adresi','Phone address','手机地址'],
+ listen: ['Telefon adresini göster','Show phone address','显示手机地址'],
+ tipPage: ['Gönderdikten sonra iki dakika içinde TV’nin tarayıcısında telefon adresini aç. TV’de Aç’ı seç.','After sending, open the phone address in the TV browser within two minutes. Select Open on the TV.','发送后两分钟内在电视浏览器中输入手机地址，然后在电视上选择“打开”。'],
+ tipMedia: ['Doğrudan JPG veya MP4 bağlantısı gir. TV’de medya oynatma açık olmalı. Yayın kesilebilir.','Enter a direct JPG or MP4 link. Enable media playback on the TV. This may interrupt the program.','输入 JPG 或 MP4 文件的直接链接。请在电视上启用媒体播放，这可能中断当前节目。'],
+ care: ['Uygulamayı açık tut. Yalnızca güvenilir bir Wi-Fi ağında kullan. Özel bağlantı veya giriş kodu gönderme.','Keep the app open. Use trusted Wi-Fi only. Never send private links or sign-in codes.','请保持应用在前台，仅使用可信的 Wi-Fi。切勿发送私密链接或登录码。'],
+ review: ['Adresi kontrol edip Gönder’e dokun.','Check the address before sending.','请核对链接后再发送。'],
+ mediaFile: ['Bağlantı JPG veya MP4 dosyasına gitmeli.','Use a direct JPG or MP4 address.','请使用 JPG 或 MP4 直接链接。'],
+ sending: ['Gönderiliyor…','Sending…','正在发送…'],
+ delivered: ['TV bağlantıyı aldı. Ekranda Aç’ı seç.','Link received. Choose Open on the TV.','电视已收到链接，请选择“打开”。'],
+ interrupted: ['Aktarım durdu. Tekrar gönder.','Transfer stopped. Send again.','传输已中止，请重新发送。'],
+ expired: ['Bekleme süresi doldu. Tekrar gönder.','Link expired. Send again.','链接已过期，请重新发送。'],
+ end: ['Aktarımı durdur','Stop transfer','停止传输']
+};
+function getStored(key){
+ try{return localStorage.getItem(key);}catch(e){return null;}
+}
+function persist(key, value){
+ try{localStorage.setItem(key, value);return getStored(key)===value;}catch(e){return false;}
+}
+const localeKey='baba.language';
+const systemLocale=String(navigator.language||'').split('-')[0].toLowerCase();
+let lang=[getStored(localeKey),systemLocale,'en'].find(l=>languages.includes(l));
+const t=(key,value='')=>{
+ const phrase=strings[key];
+ return (phrase?phrase[languages.indexOf(lang)]:key).replace('{0}',()=>String(value));
+};
+
+
+// Only native code can contact the network. Treat device replies as untrusted.
+const waiting=new Map();
+let serial=0;
+function failure(code){
+ const allowed=['wifi','invalid','offline','unsupported','busy','url','failed'];
+ const err=new Error(t(allowed.includes(code)?code:'failed'));
+ err.code=code;
+ return err;
+}
+window.replyToPhone=function(id,raw){
+ const entry=waiting.get(id);
+ if(!entry)return;
+ clearTimeout(entry.timer);
+ waiting.delete(id);
+ try{
+  const data=JSON.parse(raw);
+  if(data.ok===true)entry.resolve(data);
+  else entry.reject(failure(data.code));
+ }catch(_){entry.reject(failure('failed'));}
+};
+function relay(payload,timeout=15000){
+ return new Promise((resolve,reject)=>{
+  const id=++serial;
+  const timer=setTimeout(()=>{waiting.delete(id);reject(failure('offline'));},timeout);
+  waiting.set(id,{resolve,reject,timer});
+  try{window.SalonPhone.request(id,JSON.stringify(payload));}
+  catch(_){clearTimeout(timer);waiting.delete(id);reject(failure('failed'));}
+ });
+}
+const read=async path=>(await relay({action:'read',path})).data;
+const key=key=>relay({action:'key',key});
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const clean=s=>String(s).toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\s\u0300-\u036f]/g,'');
+let ip='', online=false, querying=false, selecting=false, busy=false, muted=false;
+let mode='remote',filter='tv',digits='',byNumber='tv',source='',current=0;
+let pending=0,queue=Promise.resolve(),epoch=0,hold=0,refreshTimer=0,timerId=0;
+let channelMap={}, byId=new Map(), order=[],rank=new Map(),favorites=new Set(),lastSync=0;
+let shared='',kind='page',sending=false,watch=0,receiver=false,discovering=false;
+const fmt=n=>channelMap[n]?.name||String(n);
+const storageKey=key=>'baba.'+ip+'.'+key;
+function load(key,fallback){
+ try{return JSON.parse(getStored(storageKey(key)))??fallback;}catch(_){return fallback;}
+}
+function validIP(value){
+ if(typeof value!=='string'||!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(value))return false;
+ const bytes=value.split('.').map(Number);
+ const [a,b]=bytes;
+ return bytes.every(n=>n<=255)&&bytes.join('.')===value&&(
+  a===10||a===172&&b>=16&&b<=31||a===192&&b===168);
+}
+function appActive(token){return epoch===token&&!document.hidden&&$('setup').hidden;}
+function allowed(){
+ if(pending||busy||sending){notice(t('busy'));return false;}
+ if(!online){settings();return false;}
+ return !document.hidden;
+}
+function clearDevice(){
+ epoch++;stopTransfer();
+ close();cancelStrip();editQuick(false);
+ online=false;querying=false;muted=false;source='';current=0;
+ channelMap={};byId.clear();order=[];rank.clear();favorites.clear();
+ lastSync=0;stripStamp='';digits='';filter='tv';byNumber='tv';dialMode='tv';kind='page';
+ $('link').value='';$('search').value='';$('result').hidden=true;
+ $('list').textContent='';strip.textContent='';strip.scrollLeft=0;
+ put('vol','—');switchTab('remote');
+}
+function setup(show){
+ clearTimeout(hold);
+ $('app').hidden=show;
+ $('setup').hidden=!show;
+ $('cancelSetup').hidden=!ip;
+ if(show){
+  epoch++;
+  stopTransfer();close();
+  put('setupState','');put('found','');
+  $('ip').value='';
+  $('connect').disabled=true;
+ }
+ window.scrollTo(0,0);
+}
+function lockSetup(){
+ const locked=selecting||discovering;
+ $('cancelSetup').disabled=$('ip').disabled=$('discover').disabled=locked;
+ $('language').disabled=locked;
+ $('connect').disabled=locked||!$('ip').value;
+ for(const b of all('#found button'))b.disabled=locked;
+}
+async function discover(){
+ if(selecting||discovering)return;
+ discovering=true;
+ lockSetup();put('found','');put('setupState',t('searching'));
+ try{
+  const {devices}=await relay({action:'discover'},20000);
+  const valid=[...new Set((Array.isArray(devices)?devices:[]).filter(validIP))].slice(0,32);
+  put('setupState',t(valid.length?'found':'none'));
+  for(const address of valid){
+   const b=button(address,'tv',()=>connect(address));
+   b.append(block('span','',t('confirmIP')));
+   $('found').append(b);
+  }
+ }catch(e){put('setupState',e.message);}
+ finally{discovering=false;lockSetup();}
+}
+function showError(e){
+ if(e.code==='offline'||e.code==='wifi')connection(false,e.message);
+ notice(e.message||t('failed'));
+}
+async function connect(address){
+ if(selecting||discovering||busy||pending||sending)return;
+ if(!validIP(address)){put('setupState',t('invalid'));return;}
+ if(document.hidden)return;
+ selecting=true;lockSetup();epoch++;querying=false;clearTimeout(refreshTimer);
+ put('setupState',t('wait'));$('ip').blur();
+ try{
+  const result=await relay({action:'connect',ip:address},26000);
+  if(result.ip!==address)throw failure('failed');
+  clearDevice();ip=address;
+  setup(false);connection(true);renderLocale();
+  await refresh(true);
+  prefillShare();
+ }catch(e){
+  if(ip===address){
+   // Native keeps the selected target when retrying that same TV.
+   clearDevice();setup(false);connection(false,e.message);quick();prefillShare();
+  }else{
+   if(ip!==address){clearDevice();ip='';}
+   setup(true);$('ip').value=address;put('setupState',e.message);
+  }
+ }finally{selecting=false;lockSetup();}
+}
+async function forget(){
+ if(busy||pending||sending||selecting){notice(t('busy'));return;}
+ selecting=true;
+ try{
+  epoch++;
+  await relay({action:'forget'});
+  clearDevice();
+  try{
+   for(let i=localStorage.length-1;i>=0;i--){
+    const k=localStorage.key(i);
+    if(k&&k.startsWith(storageKey('')))localStorage.removeItem(k);
+   }
+  }catch(_){notice(t('noSave'));}
+  ip='';shared='';setup(true);
+ }catch(e){showError(e);}
+ finally{selecting=false;lockSetup();}
+}
+function connection(yes,message){
+ online=yes;
+ const state=yes?'ok':'off';
+ $('connection').dataset.state=state;
+ $('connection').querySelector('span').textContent=t(state);
+ $('banner').hidden=yes;
+ if(!yes){put('vol','—');put('bannerText',message||t('offline'));current=0;highlight();}
+}
+function later(ms=500,full=false){
+ clearTimeout(refreshTimer);
+ refreshTimer=setTimeout(()=>refresh(full),ms);
+}
+async function refresh(full=false){
+ const token=epoch;
+ if(querying||busy||pending||!ip||!appActive(token))return;
+ querying=true;
+ try{
+  const first=full||!online;
+  if(first)await read('system/softwareversion');
+  if(!appActive(token))return;
+  const volume=await read('audio/volume');
+  if(!appActive(token))return;
+  if(!Number.isFinite(volume?.current))throw failure('offline');
+  connection(true);muted=!!volume.muted;
+  put('vol',muted?'—':String(volume.current));muteLabel();
+  const reported=(await read('sources/current').catch(()=>null))?.id;
+  if(!appActive(token))return;
+  const changed=typeof reported==='string'&&reported!==source;
+  if(changed){
+   source=reported;dialMode='tv';current=0;
+   order=[];rank.clear();favorites.clear();lastSync=0;
+   channelMap={};byId.clear();quick();render();updateDigits();
+  }
+  if(first||changed||mode==='channels'&&Date.now()-lastSync>60000){
+   await refreshChannels(token);
+  }
+  if(!appActive(token)||busy)return;
+  const active=await read('channels/current').catch(()=>null);
+  if(!appActive(token))return;
+  current=getActive(active);highlight();
+ }catch(e){if(appActive(token))connection(false,e.message);}
+ finally{if(token===epoch||!$('setup').hidden)querying=false;}
+}
+
+
+// Rendering helpers. Only icon templates defined above use innerHTML.
+function block(tag,cls,text){
+ const node=document.createElement(tag);
+ node.className=cls;node.textContent=text;
+ return node;
+}
+function notice(message,ms=2800){
+ clearTimeout(timerId);
+ put('toast',message);$('toast').hidden=false;
+ timerId=setTimeout(()=>$('toast').hidden=true,ms);
+}
+function dialog(title){
+ cancelStrip();clearTimeout(hold);
+ put('sheetTitle',title);put('sheetBody','');
+ $('more').hidden=false;
+ $('sheet').scrollTop=0;
+ $('app').setAttribute('inert','');
+ $('close').focus({preventScroll:true});
+ return $('sheetBody');
+}
+function close(){
+ if($('sheet').contains(document.activeElement))document.activeElement.blur();
+ $('more').hidden=true;$('app').removeAttribute('inert');
+}
+function localeSelect(select){
+ select.textContent='';
+ select.setAttribute('aria-label',t('language'));
+ languages.forEach((locale,i)=>{
+  const option=block('option','',label[i]);option.value=locale;
+  select.append(option);
+ });
+ select.value=lang;
+ select.onchange=()=>{
+  lang=select.value;persist(localeKey,lang);
+  close();stopTransfer();put('found','');put('setupState','');
+  $('toast').hidden=true;$('result').hidden=true;
+  editQuick(false);
+  renderLocale();
+ };
+}
+function settings(){
+ const b=dialog(t('settings'));
+ const list=document.createElement('select');localeSelect(list);
+ const row=block('div','between','');row.append(block('label','',t('language')),list);
+ b.append(row,block('p','sub','Baba Kumanda · 1.0.0-beta.1\n'+ip));
+ b.append(button(t('connection'),'tv',()=>{close();connect(ip);},'primary'));
+ b.append(button(t('switchTV'),'search',()=>{
+  if(pending||busy||sending||selecting){notice(t('busy'));return;}
+  setup(true);
+ }));
+ if(online){
+  b.append(block('p','sub',t('local')),
+   button(t('refresh'),'reset',()=>{close();later(0,true);}),
+   button(t('resetStars'),'star',()=>{
+    dialog(t('resetStars')).append(block('p','sub',t('local')),
+     button(t('reset'),'',()=>{
+      persist(storageKey('stars'),'{}');applyStars();quick();render();updateDigits();close();
+     },'primary'),button(t('cancel'),'',close));
+   }));
+ }
+ b.append(button(t('forget'),'',()=>{
+  dialog(t('forget')).append(block('p','sub',t('forgetInfo')),
+   button(t('forget'),'',forget,'primary red'),button(t('cancel'),'',close));
+ },'key redText'));
+}
+function renderLocale(){
+ document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ localeSelect($('language'));
+ for(const id of ['setupTitle','setupHelp','or'])put(id,t(id));
+ put('setupHint',t('ipHint'));put('cancelSetup',t('cancel'));
+ $('discover').querySelector('span').textContent=t('find');
+ document.querySelector('label[for=ip]').textContent=t('ip');
+ $('ip').placeholder='IPv4';
+ for(const [id,word] of Object.entries({
+  connect:'confirmIP',close:'close',power:'standby',connection:'settings',quickFind:'moveFront',
+  quickEdit:'edit',quickStart:'jump',updateAddress:'listen',search:'search'
+ })){
+  $(id).setAttribute('aria-label',t(word));
+  $(id).title=t(word);
+ }
+ const named=(id,word,icon,last=false)=>{
+  $(id).innerHTML=ico(icon);
+  const span=block('span','',t(word));
+  if(last)$(id).prepend(span);else $(id).append(span);
+ };
+ named('quickFind','moveFront','search');named('quickStart','jump','next');
+ named('all','channels','next',true);named('cast','cast','send');
+ for(const [id,word] of Object.entries({
+  retry:'retry',volLabel:'vol',chLabel:'ch',quickTitle:'quickTitle',quickReset:'reset',quickDone:'done'
+ }))put(id,t(word));
+ for(const b of all('[data-key]'))b.setAttribute('aria-label',t(b.dataset.key));
+ for(const b of all('[data-filter]'))b.textContent=t(b.dataset.filter);
+ for(const b of all('[data-scope]'))b.textContent=t(b.dataset.scope+'No');
+ $('search').placeholder=t('search');
+ for(const b of all('#kind button')){
+  b.innerHTML=ico(b.dataset.type==='page'?'globe':'play');b.append(block('span','',t(b.dataset.type)));
+ }
+ document.querySelector('#send h2').textContent=t('cast');
+ document.querySelector('label[for=link]').textContent=t('link');
+ document.querySelector('#phoneBox label').textContent=t('address');
+ document.querySelector('#send > p.sub').textContent=t('care');
+ put('endTransfer',t('end'));if(!receiver)put('phoneAddress',t('listen'));
+ if(ip)connection(online);
+ put('navkeys','');put('mediakeys','');
+ keys($('navkeys'),[['Back','back'],['Home','home'],['Source','src'],['Options','menu']]);
+ keys($('mediakeys'),[['Mute','mute'],['PlayPause','pp'],['Smart TV','globe'],['More','more']]);
+ muteLabel();
+ for(const btn of all('#tabs button'))btn.querySelector('span').textContent=t(btn.dataset.tab);
+ for(const btn of all('#numkeys button')){
+  const d=btn.dataset.digit;
+  btn.setAttribute('aria-label',d==='del'?t('erase'):d==='clear'?t('clear'):d);
+ }
+ stripStamp='';quick();render();updateDigits();kindSelect(kind);
+}
+
+
+// Commands are ordered, bounded and cancelled when the phone loses focus.
+function press(k){
+ if(document.hidden)return;
+ if(!online){settings();return;}
+ if(pending>=5||busy||sending){notice(t('busy'));return;}
+ pending++;
+ const token=epoch;
+ queue=queue.then(async()=>{
+  if(!appActive(token))return;
+  const smart=k==='Smart TV';
+  await key(smart?'Home':k);
+  if(smart&&appActive(token))notice(t('smart'),5300);
+  if(k==='Standby'&&appActive(token)){connection(false);notice(t('sent'));}
+  await pause(130);
+ }).catch(e=>{if(appActive(token))showError(e);}).finally(()=>{pending--;later();});
+}
+function bindKey(b,k){
+ b.onclick=()=>press(k);
+ if(!/^(Cursor|Volume)/.test(k))return;
+ let repeated=false;
+ function stop(){clearTimeout(hold);hold=0;}
+ b.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary||!online)return;
+  repeated=false;stop();
+  try{b.setPointerCapture(e.pointerId);}catch(_){return;}
+  const loop=()=>{
+   if(!b.hasPointerCapture(e.pointerId)||document.hidden||!online||!$('more').hidden)return;
+   repeated=true;if(pending<2)press(k);
+   hold=setTimeout(loop,270);
+  };
+  hold=setTimeout(loop,480);
+ };
+ b.onpointerup=stop;b.onpointercancel=stop;b.onlostpointercapture=stop;
+ b.onclick=()=>{if(!repeated)press(k);repeated=false;};
+}
+function muteLabel(){
+ const b=$('mute');
+ if(!b)return;
+ b.innerHTML=ico(muted?'sound':'mute');
+ b.append(block('span','',t(muted?'Unmute':'Mute')));
+}
+function keys(box,defs){
+ for(const [keyName,icon] of defs){
+  const b=button(t(keyName),icon);
+  if(keyName==='More')b.onclick=more;
+  else bindKey(b,keyName);
+  if(keyName==='Mute')b.id='mute';
+  box.append(b);
+ }
+}
+function more(){
+ const body=dialog(t('More'));
+ const row=block('div','media','');
+ keys(row,[['Rewind','rewind'],['PlayPause','pp'],['FastForward','ff'],['Stop','stop']]);
+ const extra=block('div','media','');
+ keys(extra,[['Info','info'],['Subtitle','subs'],['Ambilight','bulb'],['TV','tv']]);
+ extra.lastChild.onclick=()=>{close();press('WatchTV');};
+ extra.lastChild.previousSibling.onclick=()=>press('AmbilightOnOff');
+ const colors=block('div','short','');
+ for(const [name,color] of [['Red','#ff756e'],['Green','#78dfa5'],['Yellow','#ffd766'],['Blue','#6cafff']]){
+  const x=button('');bindKey(x,name+'Colour');x.setAttribute('aria-label',t(name));
+  const i=document.createElement('i');i.style.background=color;x.append(i);colors.append(x);
+ }
+ body.append(row,extra,colors,
+  button(t('Adjust'),'menu',()=>{close();press('Adjust');}),
+  button(t('Find'),'list',()=>{close();press('Find');}),
+  button(t('settings'),'menu',settings));
+}
+function standby(){
+ if(!allowed())return;
+ dialog(t('standbyTitle')).append(block('p','sub',t('standbyHelp')),
+  button(t('standby'),'power',()=>{close();press('Standby');},'primary red'),
+  button(t('cancel'),'',close));
+}
+function youtubeButton(){
+ const b=button('','',openYouTube,'youtubeKey');
+ b.id='youtube';b.setAttribute('aria-label','YouTube');
+ const icon=block('span','quickLogo','');icon.innerHTML=ico('play');
+ b.append(icon,block('span','quickMeta','YouTube'));
+ return b;
+}
+async function openYouTube(){
+ if(!allowed())return;
+ const token=epoch;
+ busy=true;const b=$('youtube');b.disabled=true;b.setAttribute('aria-busy','true');
+ notice(t('launch'),14000);
+ try{
+  const res=await relay({action:'youtube'},25000);
+  if(appActive(token))notice(t(res.state==='running'?'running':'sent'));
+ }catch(e){
+  if(appActive(token)){
+   $('toast').hidden=true;
+   dialog('YouTube').append(block('p','sub',e.message),
+    button('Smart TV','globe',()=>{close();press('Smart TV');},'primary'),
+    button(t('close'),'',close));
+  }
+ }finally{
+  b.disabled=false;b.removeAttribute('aria-busy');busy=false;later();
+ }
+}
+let tuneEpoch=0, dialMode='tv';
+async function tune(n,rawDigits=''){
+ if(!allowed())return;
+ const radio=!!channelMap[n]?.radio;
+ const favorite=rank.get(n);
+ const expected=channelMap[n];
+ if(!expected&&!rawDigits)return;
+ const token=epoch,stamp=++tuneEpoch;
+ const active=()=>appActive(token)&&stamp===tuneEpoch;
+ const previousDigits=digits;
+ busy=true;
+ async function sendNumber(number,retry=false){
+  let sent='';
+  for(const d of String(number)){
+   if(!active())return sent;
+   try{await key('Digit'+d);sent+=d;}catch(_){return sent;}
+   await pause(retry?410:radio?350:210);
+  }
+  return null;
+ }
+ async function station(){
+  try{return getActive(await read('channels/current'));}catch(_){return 0;}
+ }
+ async function observe(){
+  const until=Date.now()+5900;
+  let got=0;
+  await pause(1400);
+  for(let i=0;active()&&i<8&&Date.now()<until;i++){
+   got=await station();
+   if(got===n)return n;
+   await pause(520);
+  }
+  return got;
+ }
+ function finish(got){
+  if(!active())return;
+  current=got;highlight();notice(got===n?fmt(n):t('tuneFailed'));
+ }
+ try{
+  if(rawDigits){
+   if(!/^\d{1,4}$/.test(rawDigits))return;
+   const prefix=await sendNumber(rawDigits);
+   if(active())notice(t(prefix===null?'sent':'failed'));
+   return;
+  }
+  const src=(await read('sources/current').catch(()=>null))?.id;
+  if(!active())return;
+  if(src&&!['satellite','tv'].includes(src)){notice(t('tuneSource'));return;}
+  const start=await station();
+  if(!active())return;
+  if(start===n){finish(n);return;}
+  const byFav=!!favorite&&dialMode==='fav',first=byFav?favorite:n;
+  if(!favorite&&dialMode==='fav'&&order[n-1]&&order[n-1]!==n){
+   notice(t('tuneFailed'));return;
+  }
+  notice(t('opening',fmt(n)),4200);
+  const prefix=await sendNumber(first);
+  let got=await observe();
+  if(!active())return;
+  if(got===n){finish(n);return;}
+  // A single retry requires positive evidence of an incomplete number or the
+  // alternate receiver list. A timeout alone must never produce a second tap.
+  if(!src||!start||(await read('sources/current')).id!==src||!active()){finish(got);return;}
+  const checked=await station();
+  if(!checked||!active()||got!==checked||checked===n){finish(checked);return;}
+  const other=byFav?n:favorite;
+  const opposite=byFav?first:order[first-1];
+  const changedList=prefix===null&&other&&other!==first&&checked===opposite;
+  const seq=String(first);
+  const partial=prefix===null&&seq.length>1&&seq.split('').some((d,i)=>{
+   const rest=Number(seq.slice(0,i)+seq.slice(i+1));
+   return [Number(d),rest].some(num=>num>0&&checked===(byFav?order[num-1]:num));
+  });
+  const interrupted=!!prefix&&checked===(byFav?order[Number(prefix)-1]:Number(prefix));
+  if(!changedList&&!partial&&!interrupted){finish(checked);return;}
+  await sendNumber(changedList?other:first,true);
+  got=await observe();
+  if(changedList&&got===n&&active())dialMode=byFav?'tv':'fav';
+  finish(got);
+ }catch(e){if(active())showError(e);}
+ finally{
+  if(previousDigits===digits){digits='';updateDigits();}
+  busy=false;later(250);
+ }
+}
+
+
+// The receiver is the only channel source. Numeric presets are never seeded.
+function maps(live){
+ const entries={},ids=new Map();
+ if(live&&typeof live==='object'){
+  for(const id of Object.keys(live)){
+   const row=live[id],n=Number(row?.preset);
+   if(!row||!Number.isInteger(n)||n<1||n>9999||entries[n])continue;
+   const name=String(row.name||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,90)||String(n);
+   // Some Philips satellite IDs encode the service type in the low 18 bits.
+   const radio=row.radio===true||String(row.type||'').toLowerCase()==='radio'||
+    (/^\d{1,15}$/.test(id)&&Number(id)%262144===130);
+   entries[n]={n,name,radio};ids.set(id,n);
+  }
+ }
+ channelMap=entries;byId=ids;
+}
+function getActive(s){
+ const id=String(s?.id||'');
+ return byId.get(id)||byId.get(id.replace(/^\d+_/,''))||0;
+}
+function highlight(){
+ for(const b of all('[data-n]')){
+  const selected=online&&Number(b.dataset.n)===current;
+  b.classList.toggle('selected',selected);
+  if(selected)b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current');
+ }
+}
+async function refreshChannels(token){
+ const list=await read('channels').catch(()=>null);
+ if(!appActive(token))return;
+ if(!list){
+  quick();render();updateDigits();return;
+ }
+ const groups=await read('channellists').catch(()=>null);
+ if(!appActive(token))return;
+ const ids=Object.keys(groups||{}).filter(id=>/^\d{1,4}$/.test(id)&&
+  /favou?rite|favori|收藏|喜爱|最爱/i.test(groups[id]?.name||''));
+ const chosen=ids.find(id=>groups[id].source===source)||
+  ids.find(id=>!groups[id].source)||(!source?ids[0]:null);
+ const raw=chosen?await read('channellists/'+chosen).catch(()=>null):[];
+ if(!appActive(token))return;
+ maps(list);
+ order=Array.isArray(raw)?[...new Set(raw.slice(0,9999).map(id=>getActive({id})).filter(Boolean))]:[];
+ rank=new Map(order.map((n,i)=>[n,i+1]));
+ applyStars();
+ lastSync=Date.now();quick();render();updateDigits();
+}
+function readStars(){
+ const old=load('stars',{});
+ return old&&typeof old==='object'&&!Array.isArray(old)?old:{};
+}
+function applyStars(){
+ const stars=readStars();
+ favorites=new Set(order.filter(n=>stars[n]!==false));
+ for(const k of Object.keys(stars)){
+  if(/^\d{1,4}$/.test(k)&&stars[k]===true&&channelMap[k])favorites.add(Number(k));
+ }
+}
+function toggleFavorite(n){
+ if(!channelMap[n])return;
+ const stars=readStars();
+ stars[n]=!favorites.has(n);
+ if(stars[n]===rank.has(n))delete stars[n];
+ if(!persist(storageKey('stars'),JSON.stringify(stars))){notice(t('noSave'));return;}
+ applyStars();render();updateDigits();quick();
+}
+function artwork(n){
+ const value=fmt(n).replace(/\s+HD$/i,'');
+ const words=value.trim().split(/\s+/);
+ const initials=words.length>1?words.slice(0,3).map(w=>Array.from(w)[0]).join(''):Array.from(value).slice(0,3).join('');
+ return block('strong','wordmark',initials.toLocaleUpperCase(lang));
+}
+function mark(n,plate){
+ plate.style.setProperty('--tint',String((n*47+139)%360));
+ if(channelMap[n].radio){
+  const wave=block('i','wave','');wave.setAttribute('aria-hidden','true');
+  for(const h of [6,13,9,19,12,23,16,9,15,7,11]){
+   const bar=block('i','','');bar.style.height=h+'px';wave.append(bar);
+  }
+  plate.append(wave);
+ }else plate.append(artwork(n));
+}
+function quick(){
+ const picked=new Set([...favorites].filter(n=>!channelMap[n]?.radio));
+ for(const c of Object.values(channelMap))if(!c.radio)picked.add(c.n);
+ const next=JSON.stringify(Array.from(picked,n=>[n,fmt(n)]));
+ if(next===stripStamp)return;
+ cancelStrip();selectQuick(null);
+ defaultQuick=[...picked];
+ const fragment=document.createDocumentFragment();
+ fragment.append(youtubeButton());
+ for(const n of preferredQuick(defaultQuick)){
+  const b=button('','',()=>tune(n),'');
+  const name=fmt(n);b.dataset.n=n;b.setAttribute('aria-label',n+' '+name);
+  const logo=block('span','quickLogo',''),meta=block('span','quickMeta','');
+  mark(n,logo);
+  meta.append(block('span','quickNo',String(n)),block('span','quickName',name));
+  b.append(logo,meta);fragment.append(b);
+ }
+ if(!picked.size)fragment.append(button(t('numbers'),'num',()=>switchTab('numbers'),'moreChannels'));
+ $('quickEdit').hidden=editingQuick||picked.size<2;
+ strip.replaceChildren(fragment);stripStamp=next;
+ stripPosition();highlight();
+}
+function render(reset=false){
+ if(mode!=='channels')return;
+ const box=$('list'),offset=reset?0:box.scrollTop,d=document.createDocumentFragment();
+ const query=clean($('search').value);
+ const list=Object.values(channelMap);
+ const radio=all('#filters button')[2];
+ radio.hidden=!list.some(c=>c.radio);
+ if(filter==='radio'&&radio.hidden)filter='tv';
+ let count=0;
+ const items=filter==='fav'?[...favorites].map(n=>channelMap[n]):list.filter(c=>c.radio===(filter==='radio'));
+ for(const item of items){
+  const {n,name}=item;
+  if(query&&!String(n).startsWith(query)&&!clean(name).includes(query))continue;
+  count++;
+  const card=block('div','tile','');card.dataset.n=n;
+  card.classList.toggle('selected',online&&current===n);
+  const b=button('','',()=>{$('search').blur();tune(n);},'pick');
+  b.setAttribute('aria-label',n+' · '+name);
+  const plate=block('div','plate','');mark(n,plate);
+  if(item.radio)card.classList.add('stationCard');
+  const caption=block('div','caption','');
+  caption.append(block('span','chno',String(n)),block('span','chname',name));
+  b.append(plate,caption);
+  const selected=favorites.has(n);
+  const star=button('','star',()=>toggleFavorite(n),'favBtn'+(selected?' lit':''));
+  star.setAttribute('aria-label',t(selected?'remove':'add')+' · '+name);
+  star.setAttribute('aria-pressed',String(selected));
+  card.append(b,star);d.append(card);
+ }
+ if(!count)d.append(block('p','sub empty',t(!list.length?'noChannels':query?'empty':'starHint')));
+ box.replaceChildren(d);put('count',String(count));box.scrollTop=offset;
+ for(const b of all('#filters button')){
+  b.classList.toggle('chosen',b.dataset.filter===filter);
+  b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
+ }
+}
+function digitChannel(){return byNumber==='fav'?[...favorites][Number(digits)-1]:Number(digits);}
+function updateDigits(){
+ if(!favorites.size)byNumber='tv';
+ $('digitMode').hidden=!favorites.size;
+ for(const b of all('#digitMode button')){
+  b.classList.toggle('chosen',b.dataset.scope===byNumber);
+  b.setAttribute('aria-pressed',String(b.dataset.scope===byNumber));
+ }
+ const n=digitChannel(),found=!!channelMap[n],direct=byNumber==='tv'&&!found;
+ put('digits',digits||'—');
+ put('digitName',!digits?t(byNumber==='fav'?'favHint':'numHint'):found?fmt(n):t(direct?'digitSend':'missing'));
+ $('go').disabled=!(digits&&(found||direct));
+ put('go',t(direct&&digits?'digitSend':'go'));
+}
+function type(d){
+ if(d==='del')digits=digits.slice(0,-1);
+ else if(d==='clear')digits='';
+ else if(digits.length<4)digits+=d;
+ updateDigits();
+}
+
+const strip=$('quick'),homeKey=$('quickStart'),orderKeyPhone='quickOrder1';
+let stripStamp='',defaultQuick=[],drag=null,blockStripTap=false,editingQuick=false,pickQuick=null;
+function readQuick(){
+ const raw=load(orderKeyPhone,[]);
+ if(!Array.isArray(raw)||raw.length>9999)return [];
+ return [...new Set(raw.filter(n=>Number.isInteger(n)&&n>0&&n<=9999))];
+}
+function preferredQuick(list){
+ const left=new Set(list),ordered=[];
+ for(const key of readQuick()){
+  const n=key;
+  if(left.delete(n))ordered.push(n);
+ }
+ return ordered.concat([...left]);
+}
+function storeQuick(list){
+ const encoded=JSON.stringify(list);
+ try{
+  const key=storageKey(orderKeyPhone);
+  localStorage.setItem(key,encoded);
+  return localStorage.getItem(key)===encoded;
+ }catch(e){return false;}
+}
+function stripPosition(){homeKey.hidden=strip.scrollLeft<8;}
+function showQuickStart(){strip.scrollLeft=0;stripPosition();}
+homeKey.onclick=showQuickStart;
+function cardIndex(b){return Array.prototype.indexOf.call(strip.children,b);}
+function selectQuick(b){
+ if(pickQuick){pickQuick.classList.remove('chosenToMove');pickQuick.removeAttribute('aria-pressed');}
+ pickQuick=b;
+ if(b){b.classList.add('chosenToMove');b.setAttribute('aria-pressed','true');}
+ $('quickFind').hidden=!editingQuick||!!b;
+ $('quickTitle').hidden=editingQuick&&!b;
+ put('quickTitle',editingQuick?(b?t('pickPlace'):t('pickChannel')):t('quickTitle'));
+}
+function editQuick(enabled){
+ if(enabled===editingQuick)return;
+ editingQuick=enabled;
+ $('quickArea').classList.toggle('editing',enabled);
+ $('quickEdit').hidden=$('all').hidden=enabled;
+ $('quickDone').hidden=$('quickReset').hidden=!enabled;
+ selectQuick(null);
+ if(enabled)notice(t('editSteps'),2700);
+ else $('toast').hidden=true;
+}
+// Locate a distant shortcut without scrolling the entire strip or tuning the TV.
+$('quickFind').onclick=()=>{
+ const body=dialog(t('moveFront'));
+ $('toast').hidden=true;
+ const help=block('p','sub',t('moveHelp'));
+ help.id='quickHelp';
+ const box=block('div','search',''),input=document.createElement('input');
+ box.innerHTML=ico('search');input.type='search';input.id='quickQuery';input.autocomplete='off';
+ input.placeholder=t('search');input.setAttribute('aria-label',t('search'));
+ const results=block('div','','');results.id='quickMatches';
+ box.append(input);body.append(help,box,results);
+ const head=strip.children[1];
+ const items=Array.from(strip.querySelectorAll('[data-n]'),b=>{
+  const n=+b.dataset.n,label=fmt(n),num=String(n);
+  return {b,n,label,num,key:clean(channelMap[n].name)+' '+clean(label)};
+ }).sort((a,b)=>a.n-b.n);
+ function search(){
+  const term=clean(input.value),fragment=document.createDocumentFragment();
+  for(const {b,n,label,num,key} of items){
+   if(term&&!key.includes(term)&&!String(n).startsWith(term)&&!clean(num).startsWith(term))continue;
+   const row=button('','',()=>{
+    if(!editingQuick||b.parentNode!==strip){close();notice(t('changed'));return;}
+    close();selectQuick(null);placeQuick(b,1);showQuickStart();
+   },'');
+   row.dataset.slotNumber=n;
+   const end=block('span','matchEnd','');
+   if(b===head){row.disabled=true;end.textContent=t('first');}
+   else end.innerHTML=ico('up');
+   row.append(block('span','matchIndex',num),block('span','matchLabel',label),end);
+   row.setAttribute('aria-label',num+' '+label+' '+(b===head?t('first'):t('moveFront')));
+   fragment.append(row);
+  }
+  if(!fragment.childElementCount)fragment.append(block('p','sub',t('empty')));
+  results.replaceChildren(fragment);results.scrollTop=0;
+ }
+ input.oninput=search;
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}};
+ search();input.focus();
+};
+$('quickEdit').onclick=()=>editQuick(true);
+$('quickDone').onclick=()=>editQuick(false);
+$('quickReset').onclick=()=>{
+ const body=dialog(t('resetQuick'));
+ const ok=button(t('reset'),'',()=>{
+  close();
+  if(!storeQuick([])){notice(t('noSave'));return;}
+  editQuick(false);
+  const items=new Map(Array.from(strip.querySelectorAll('[data-n]'),b=>[+b.dataset.n,b]));
+  const fragment=document.createDocumentFragment();
+  for(const n of defaultQuick)fragment.append(items.get(n));
+  strip.append(fragment);showQuickStart();
+  notice(t('restored'));
+ },'primary');
+ ok.id='quickConfirm';
+ body.append(block('p','sub',t('resetHelp')),ok,button(t('cancel'),'',close));
+};
+function placeQuick(b,to){
+ const from=cardIndex(b);
+ if(from<1||to<1||to>=strip.children.length||from===to)return;
+ const keys=Array.from(strip.querySelectorAll('[data-n]'),c=>+c.dataset.n);
+ keys.splice(to-1,0,keys.splice(from-1,1)[0]);
+ // Keep positions that temporarily disappeared from a partial TV response.
+ const visible=new Set(keys),saved=readQuick();
+ let i=0;
+ const merged=saved.map(k=>visible.has(k)?keys[i++]:k).concat(keys.slice(i));
+ if(!storeQuick(merged)){notice(t('noSave'));return;}
+ const offset=strip.scrollLeft;
+ strip.insertBefore(b,strip.children[to+(from<to?1:0)]||null);
+ strip.scrollLeft=offset;stripPosition();
+ notice(fmt(+b.dataset.n)+' · '+t('position',to),1700);
+}
+strip.addEventListener('click',e=>{
+ // Android may synthesize a click at the drop point, even over another button.
+ // A canceled finger can stay on screen for an arbitrary time (e.g. Back).
+ const suppress=drag?.active||drag?.moved||(blockStripTap&&(e.detail>0||e.pointerType));
+ if(!editingQuick&&!suppress)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(suppress)return;
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(!pickQuick){
+  if(!b.dataset.n){notice(t('pinned'));return;}
+  selectQuick(b);notice(t('selectHelp'),3100);
+ }else{
+  const selected=pickQuick;selectQuick(null);
+  if(selected===b){$('toast').hidden=true;return;}
+  placeQuick(selected,Math.max(1,cardIndex(b)));
+ }
+},true);
+// Keep ordinary swipes native. Intercept the first touch move only when the
+// hold is already armed. Pointer capture alone cannot cancel WebView panning.
+strip.addEventListener('touchmove',e=>{if(drag?.active&&e.cancelable)e.preventDefault();},{passive:false});
+strip.addEventListener('contextmenu',e=>e.preventDefault());
+function markSwipe(d){d.moved=true;clearTimeout(d.timer);}
+strip.addEventListener('scroll',()=>{
+ stripPosition();
+ if(drag&&!drag.active&&Math.abs(strip.scrollLeft-drag.left)>5)markSwipe(drag);
+},{passive:true});
+document.addEventListener('pointerdown',e=>{
+ if(drag&&drag.id!==e.pointerId)cancelStrip();
+},true);
+strip.addEventListener('pointerdown',e=>{
+ if(e.isPrimary===false||e.button!==0)return;
+ cancelStrip();blockStripTap=false;
+ const b=e.target.closest('button');
+ if(!b||!b.dataset.n&&b.id!=='youtube')return;
+ const d=drag={id:e.pointerId,b,x:e.clientX,y:e.clientY,last:e.clientX,left:strip.scrollLeft,moved:false,active:false};
+ d.timer=setTimeout(()=>startSort(d),460);
+},{passive:true});
+function startSort(d){
+ if(drag!==d||d.moved||document.hidden||mode!=='remote'||!$('more').hidden||!strip.contains(d.b))return;
+ if(Math.abs(strip.scrollLeft-d.left)>5){markSwipe(d);return;}
+ d.from=d.to=cardIndex(d.b);
+ if(d.from<1){markSwipe(d);notice(t('pinned'));return;}
+ const bounds=strip.getBoundingClientRect();
+ d.step=strip.children[1].getBoundingClientRect().left-strip.children[0].getBoundingClientRect().left;
+ if(d.step<=0)return;
+ d.min=bounds.left;d.max=bounds.right;d.edge=Math.min(50,bounds.width*.14);
+ d.left=strip.scrollLeft;d.active=true;
+ selectQuick(null);$('toast').hidden=true;
+ strip.classList.add('sorting');d.b.classList.add('carried');
+ $('quickBar').hidden=true;$('quickMoving').hidden=false;
+ put('movingName',fmt(+d.b.dataset.n));put('movingRank',t('position',d.to));
+ try{d.b.setPointerCapture(d.id);}catch(e){}
+}
+// Shift neighbours visually. Leave nodes in place until release so the button
+// keeps its pointer capture and cancel can roll back without a stored change.
+function moveSort(d){
+ const dx=d.last-d.x+strip.scrollLeft-d.left;
+ const offset=Math.max((1-d.from)*d.step,Math.min((strip.children.length-1-d.from)*d.step,dx));
+ const to=d.from+Math.round(offset/d.step);
+ d.b.style.transform='translate3d('+offset+'px,-2px,0)';
+ if(to===d.to)return;
+ for(let i=Math.min(d.to,to);i<=Math.max(d.to,to);i++){
+  if(i===d.from)continue;
+  const shift=i<d.from&&i>=to?1:i>d.from&&i<=to?-1:0;
+  strip.children[i].style.transform=shift?'translateX('+(shift*d.step)+'px)':'';
+ }
+ d.to=to;put('movingRank',t('position',to));
+}
+function edgeSpeed(d){
+ if(!d.moved||Math.abs(d.lastY-d.y)>d.b.offsetHeight)return 0;
+ const left=d.min+d.edge-d.last,right=d.last-(d.max-d.edge);
+ return Math.max(-1,Math.min(1,(Math.max(0,right)-Math.max(0,left))/d.edge));
+}
+function edgeScroll(d){
+ if(drag!==d||!d.active)return;
+ d.frame=0;
+ const speed=edgeSpeed(d);
+ if(!speed)return;
+ const prev=strip.scrollLeft,now=performance.now();
+ const ms=Math.min(32,Math.max(5,now-(d.when||now-16)));
+ d.when=now;
+ strip.scrollLeft+=speed*ms*.67;
+ if(strip.scrollLeft!==prev){
+  moveSort(d);
+  d.frame=requestAnimationFrame(()=>edgeScroll(d));
+ }
+}
+function finishSort(d,commit){
+ if(drag!==d)return;
+ drag=null;clearTimeout(d.timer);
+ if(!commit||d.active||d.moved)blockStripTap=true;
+ if(!d.active)return;
+ cancelAnimationFrame(d.frame||0);
+ try{d.b.releasePointerCapture(d.id);}catch(e){}
+ for(let i=Math.min(d.from,d.to);i<=Math.max(d.from,d.to);i++)strip.children[i].style.transform='';
+ strip.classList.remove('sorting');d.b.classList.remove('carried');
+ $('quickBar').hidden=false;$('quickMoving').hidden=true;
+ if(!commit)strip.scrollLeft=d.left;
+ else if(d.from!==d.to)placeQuick(d.b,d.to);
+ else if(!d.moved)notice(t('hold'));
+ stripPosition();
+}
+function cancelStrip(){if(drag)finishSort(drag,false);}
+function trackSort(e){
+ const d=drag;
+ if(!d||e.pointerId!==d.id)return;
+ if(e.type==='pointercancel'||e.type==='lostpointercapture'){cancelStrip();return;}
+ const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);
+ if(!d.active){
+  if(dx>8||dy>8||Math.abs(strip.scrollLeft-d.left)>5)markSwipe(d);
+ }else{
+  d.last=e.clientX;d.lastY=e.clientY;
+  if(dx>6)d.moved=true;
+  if(d.moved){
+   moveSort(d);
+   if(!d.frame&&edgeSpeed(d))d.frame=requestAnimationFrame(()=>edgeScroll(d));
+  }
+ }
+ if(e.type==='pointerup')finishSort(d,!d.active||dy<=d.b.offsetHeight);
+}
+for(const type of ['pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,trackSort,true);
+window.addEventListener('pagehide',cancelStrip);
+window.addEventListener('resize',cancelStrip);
+
+// Never start a listener or send a link on receipt of an Android share intent.
+function prefillShare(){
+ if(!shared||!ip||!$('setup').hidden||sending||busy)return;
+ close();switchTab('send');
+ $('link').value=shared;shared='';
+ $('link').oninput();report(t('review'));
+}
+window.incomingLink=function(url){
+ if(typeof url==='string'&&url.length<=1600){shared=url;prefillShare();}
+};
+function report(text){$('result').hidden=false;put('result',text);}
+function kindSelect(k){
+ kind=k;$('phoneBox').hidden=k!=='page';
+ for(const b of all('#kind button')){
+  b.classList.toggle('chosen',k===b.dataset.type);
+  b.setAttribute('aria-pressed',String(k===b.dataset.type));
+ }
+ put('tip',t(kind==='page'?'tipPage':'tipMedia'));
+ $('endTransfer').hidden=!receiver;
+}
+function stopTransfer(){
+ watch++;
+ if(receiver||sending){
+  receiver=false;
+  relay({action:'stopListening'}).catch(()=>{});
+ }
+ $('endTransfer').hidden=true;
+ put('phoneAddress',t('listen'));
+ $('result').hidden=true;
+}
+function parseURL(){
+ const raw=$('link').value.trim();
+ if(!raw||/[\s\\]/.test(raw)||(/^[a-z][\w+.-]*:/i.test(raw)&&!/^https?:\/\//i.test(raw)))return null;
+ try{
+  const url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+  if(url.username||url.password||url.port||!url.hostname.includes('.')||url.href.length>1600)return null;
+  return url;
+ }catch(_){return null;}
+}
+const mediaKind=u=>u&&/\.mp4$/i.test(u.pathname)?'video':u&&/\.jpe?g$/i.test(u.pathname)?'image':'';
+async function status(id,token){
+ const end=Date.now()+123000;
+ while(Date.now()<end&&watch===token){
+  await pause(2900);
+  if(watch!==token)return;
+  if(document.hidden)continue;
+  try{
+   const a=await relay({action:'status',id});
+   if(watch!==token)return;
+   if(['delivered','expired','interrupted'].includes(a.state)){
+    report(t(a.state));return;
+   }
+  }catch(e){if(watch===token&&!document.hidden)report(e.message);return;}
+ }
+ if(watch===token)report(t('expired'));
+}
+async function transfer(listen=false){
+ if(!allowed())return;
+ const url=parseURL();
+ if(!listen&&!url)return report(t('url'));
+ const format=mediaKind(url);
+ if(!listen&&kind==='media'&&!format)return report(t('mediaFile'));
+ const payload=listen?{action:'listen',lang}:kind==='page'?{action:'web',url:url.href,lang}:
+  {action:'media',url:url.href,kind:format};
+ const token=++watch;
+ sending=true;$('cast').disabled=true;report(t('sending'));
+ try{
+  const a=await relay(payload,25000);
+  if(token!==watch){
+   // The cancellation already invalidated the receiver at the bridge.
+   return;
+  }
+  if(payload.action==='media'){report(t('sent'));return;}
+  receiver=true;$('endTransfer').hidden=false;
+  put('phoneAddress',a.address);
+  $('result').hidden=true;
+  if(!listen)status(a.id,token);
+ }catch(e){if(watch===token)report(e.message);}
+ finally{sending=false;$('cast').disabled=false;}
+}
+
+
+// Register controls only after every callback and shared state is initialized.
+const tabs=[['remote','remote'],['channels','list'],['numbers','num'],['send','send']];
+function switchTab(id){
+ if(id!=='remote'){cancelStrip();editQuick(false);}
+ if(mode==='send'&&id!=='send')stopTransfer();
+ mode=id;
+ $('app').classList.toggle('remote',id==='remote');
+ $('app').classList.toggle('directory',id==='channels');
+ for(const [tab] of tabs)$(tab).hidden=tab!==id;
+ for(const b of all('#tabs button'))b.setAttribute('aria-selected',String(b.dataset.tab===id));
+ if(id==='channels')render();
+ if(id==='numbers')updateDigits();
+ if(online&&id==='channels'&&Date.now()-lastSync>60000)later(100,true);
+ window.scrollTo(0,0);
+}
+for(const [name,icon] of tabs){
+ const b=button(t(name),icon,()=>switchTab(name),'');
+ b.dataset.tab=name;b.setAttribute('aria-controls',name);b.setAttribute('role','tab');$('tabs').append(b);
+}
+$('tabs').setAttribute('role','tablist');
+for(const el of all('[data-ico]'))el.outerHTML=ico(el.dataset.ico);
+for(const b of all('[data-key]'))bindKey(b,b.dataset.key);
+$('ip').oninput=lockSetup;
+$('ip').onkeydown=e=>{if(e.key==='Enter')$('connect').click();};
+$('discover').onclick=discover;
+$('connect').onclick=()=>connect($('ip').value.trim());
+$('cancelSetup').onclick=()=>{setup(false);querying=false;connect(ip);};
+$('close').onclick=close;
+$('more').onclick=e=>{if(e.target===$('more'))close();};
+$('retry').onclick=()=>connect(ip);
+$('connection').onclick=settings;
+$('power').onclick=standby;
+$('all').onclick=()=>{filter='tv';$('search').value='';switchTab('channels');render(true);};
+$('search').oninput=()=>render(true);
+$('search').onkeydown=e=>{if(e.key==='Enter')$('search').blur();};
+for(const b of all('#filters button'))b.onclick=()=>{filter=b.dataset.filter;$('search').value='';render(true);};
+for(const b of all('#digitMode button'))b.onclick=()=>{byNumber=b.dataset.scope;updateDigits();};
+for(const d of ['1','2','3','4','5','6','7','8','9','clear','0','del']){
+ const b=button(d==='clear'?'C':d==='del'?'':d,d==='del'?'erase':'',()=>type(d));
+ b.dataset.digit=d;$('numkeys').append(b);
+}
+$('go').onclick=()=>{
+ const n=digitChannel();
+ if(digits)tune(n,channelMap[n]?'':digits);
+};
+const endTransfer=button(t('end'),'stop',stopTransfer);
+endTransfer.id='endTransfer';endTransfer.hidden=true;$('phoneBox').append(endTransfer);
+$('updateAddress').onclick=()=>transfer(true);
+$('phoneAddress').onclick=()=>{if(!receiver)transfer(true);};
+$('link').oninput=()=>{stopTransfer();kindSelect(mediaKind(parseURL())?'media':'page');};
+for(const b of all('#kind button'))b.onclick=()=>{stopTransfer();kindSelect(b.dataset.type);};
+$('cast').onclick=()=>transfer();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){window.salonBack();return;}
+ if(mode!=='numbers'||!$('more').hidden||!$('setup').hidden||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(/^\d$/.test(e.key))type(e.key);
+ else if(e.key==='Backspace')type('del');
+ else if(e.key==='Enter')$('go').click();
+ else return;
+ e.preventDefault();
+});
+window.salonBack=function(){
+ if(!currentUI())return false;
+ if(!$('setup').hidden){
+  if(selecting||discovering)return true;
+  if(ip){$('cancelSetup').click();return true;}
+  return false;
+ }
+ if(drag){cancelStrip();return true;}
+ if(!$('more').hidden){close();return true;}
+ if(editingQuick){editQuick(false);return true;}
+ if(mode!=='remote'){switchTab('remote');return true;}
+ return false;
+};
+function currentUI(){return !$('app').hidden||!$('setup').hidden;}
+function release(){
+ clearTimeout(hold);cancelStrip();
+ if(document.hidden){
+  epoch++;tuneEpoch++;querying=false;
+  if(receiver||sending)stopTransfer();
+ }
+}
+window.addEventListener('blur',release);
+window.phoneResume=()=>{
+ if(!currentUI()){start();return;}
+ if(ip&&$('setup').hidden){later(300,true);prefillShare();}
+};
+document.addEventListener('visibilitychange',()=>{release();if(!document.hidden)window.phoneResume();});
+function poll(){
+ if(!selecting&&online&&!document.hidden)refresh();
+ setTimeout(poll,6000);
+}
+async function start(){
+ if(selecting)return;
+ selecting=true;
+ try{
+  const config=await relay({action:'config'});
+  if(validIP(config.ip))ip=config.ip;
+ }catch(_){}
+ selecting=false;
+ if(ip&&document.hidden)return;
+ if(ip){
+  setup(false);$('connection').querySelector('span').textContent=t('wait');
+  await connect(ip);
+ }else setup(true);
+}
+renderLocale();switchTab('remote');start();setTimeout(poll,6000);
+$('fallback').remove();
+
+})();
+</script></body></html>

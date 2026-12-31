@@ -1,0 +1,22 @@
+(async()=>{
+ const assert=(x,s)=>{if(!x)throw Error(s)};
+ const wait=async()=>{for(let i=0;i<150;i++)await Promise.resolve()};
+ const ip=el('ip');
+ const submit=address=>{ip.value=address;ip.oninput();tap('connect');};
+ await wait();
+ submit(mockIP);await wait();
+ assert(el('setup').hidden,'initial');
+ window.testOffline=true;tap('connection');
+ el('sheetBody').querySelector('button.primary').click();await wait();
+ assert(el('connection').dataset.state==='off'&&el('setup').hidden,'retry lost selected');
+ window.testOffline=false;tap('retry');await wait();
+ assert(el('connection').dataset.state==='ok'&&el('setup').hidden,'cannot retry');
+ window.testOffline=true;
+ tap('connection');el('sheetBody').querySelector('button.primary+button').click();await wait();
+ submit('10.20.30.9');await wait();
+ assert(!el('setup').hidden&&el('cancelSetup').hidden,'old TV cancel active');
+ assert(el('ip').value==='10.20.30.9'&&el('setupState').textContent,'new ip error');
+ window.testOffline=false;submit('10.20.30.9');await wait();
+ assert(el('setup').hidden,'new TV');
+ window.done='ok';
+})().catch(e=>window.errors.push(String(e)));

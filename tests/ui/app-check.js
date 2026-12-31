@@ -1,0 +1,53 @@
+(async()=>{
+ const assert=(x,s)=>{if(!x)throw Error(s)};
+ const wait=async ms=>{if(ms>100)return new Promise(resolve=>setTimeout(resolve,ms));for(let i=0;i<100;i++)await Promise.resolve();};
+ const actions=k=>msgs.filter(v=>v.action===k);
+ const keys=()=>actions('key').map(v=>v.key).join(' ');
+ const ip=el('ip');
+ await wait(8);
+ assert(msgs.length===1&&msgs[0].action==='config','start');
+ window.incomingLink('https://example.org/path');await wait(4);
+ assert(msgs.length===1,'share started network');
+ for(const value of ['not-an-ip','8.8.8.8','999.0.2.1','a.b.c.d','10.0.00.1','127.0.0.1']){
+  ip.value=value;ip.oninput();tap('connect');await wait(1);
+ }
+ assert(!actions('connect').length,'public address sent');
+ tap('discover');await wait(2);
+ assert(el('found').children.length===1,'discovery');
+ el('found').firstChild.click();await wait(10);
+ if(document.hidden)throw Error('hidden');
+ assert(actions('connect').length===1,'connect');
+ assert(!el('send').hidden&&el('link').value==='https://example.org/path','share handoff');
+ assert(!actions('listen').length&&!actions('web').length,'handoff started listener');
+ tap('cast');await wait(2);
+ assert(actions('web').length===1,'send');
+ pick('[data-tab=channels]');await wait(2);
+ assert(actions('stopListening').length===1,'stop');
+ assert(el('list').children.length===13&&!el('list').querySelector('script'),'channel list');
+ pick('[data-filter=fav]');
+ assert(el('list').firstChild.dataset.n==='4','TV favorites');
+ pick('[data-filter=radio]');assert(el('list').children.length===1&&el('list').firstChild.dataset.n==='72','radio');
+ pick('[data-tab=remote]');tap('quickEdit');
+ const strip=el('quick');
+ assert(strip.children[1].dataset.n==='4','strip order');
+ strip.children[3].click();strip.children[1].click();tap('quickDone');
+ assert(!keys(),'edit issued a key');
+ tap('connection');select('#sheet select').value='zh';select('#sheet select').onchange();
+ assert(el('quickTitle').textContent==='快捷频道','locale selector');
+ tap('power');
+ assert(!keys(),'standby without confirmation');
+ tap('close');
+ pick('#navkeys button:nth-child(2)');await wait(10);
+ assert(keys()==='Home','remote key '+keys());
+ await wait(150);
+window.srcChoice='satellite';
+ window.phoneResume();await new Promise(resolve=>setTimeout(resolve,380));
+ assert(msgs.some(m=>m.path==='channellists/2'),'did not change favorite group');
+ const other='baba.10.20.30.11.stars', own='baba.'+mockIP+'.stars';
+ let storage=true;
+ try { localStorage.setItem(other,'1');localStorage.setItem(own,'2'); } catch(e){storage=false;}
+ tap('connection');el('sheetBody').lastChild.click();pick('#sheetBody button.primary');await wait(15);
+ assert(actions('forget').length===1&&!el('setup').hidden&&ip.value===''&&!el('link').value,'forget');
+ if(storage)assert(localStorage.getItem(other)==='1'&&!localStorage.getItem(own),'forget scope');
+ window.done='ok';
+})().catch(e=>window.errors.push(String(e)));
