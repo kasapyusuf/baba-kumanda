@@ -1,14 +1,13 @@
 // Run with Node 20+. No Android runtime, browser, device or network required.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { inlineScript } from './inline-script.mjs';
 import assert from 'node:assert/strict';
 const page = name => readFileSync(new URL('../app/src/main/assets/' + name, import.meta.url), 'utf8');
 const main = page('Kumanda.html');
 const receiver = page('Receiver.html');
 for (const html of [main,receiver]) {
-  for (const script of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) {
-    new vm.Script(script[1]); // syntax check only
-  }
+  new vm.Script(inlineScript(html)); // syntax check only
 }
 const source = main.match(/const strings\s*=\s*(\{[\s\S]*?\n\});/);
 assert.ok(source, 'translation table');

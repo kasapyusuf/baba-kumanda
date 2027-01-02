@@ -42,6 +42,8 @@ public final class NativeTest {
                 + "<name>YouTube</name><state>running</state></service>";
         boolean privateAnswer;
         int status = 200;
+        String encoding;
+        long length = -1;
         boolean selected = true;
         int lookups;
 
@@ -68,10 +70,14 @@ public final class NativeTest {
                 @Override public int getResponseCode() {
                     expect(!getInstanceFollowRedirects() && getConnectTimeout() > 0
                             && getReadTimeout() > 0, "Redirect and timeout policy");
+                    expect(!getUseCaches() && "no-store".equals(getRequestProperty("Cache-Control"))
+                            && "identity".equals(getRequestProperty("Accept-Encoding")), "Uncached, bounded transport");
                     paths.add(method + " " + url.getPath());
                     if ("POST".equals(method)) posted.add(new String(out.toByteArray(), StandardCharsets.UTF_8));
                     return status;
                 }
+                @Override public String getContentEncoding() { return encoding; }
+                @Override public long getContentLengthLong() { return length; }
                 @Override public InputStream getInputStream() {
                     String value;
                     switch (url.getPath()) {
@@ -122,9 +128,15 @@ public final class NativeTest {
         expect(tv.action(op("key").put("key", "Info")).getBoolean("ok"), "Allowed key");
         expect("Info".equals(new JSONObject(fake.posted.get(1)).getString("key")), "Exact key");
         expect("running".equals(tv.action(op("youtube")).getString("state")), "YouTube state");
-        fake.youtube = "<!DOCTYPE service><service/>";
+        String dial = fake.youtube;
+        fake.youtube = "<!DOCTYPE service>" + dial;
         int writes = fake.posted.size();
         expect(!tv.action(op("youtube")).getBoolean("ok") && fake.posted.size() == writes, "Reject DTD");
+        fake.youtube = "<!ENTITY label 'demo'>" + dial;
+        expect(!tv.action(op("youtube")).getBoolean("ok") && fake.posted.size() == writes, "Reject entity");
+        fake.youtube = dial;
+        fake.length = 32769;
+        expect(!tv.action(op("youtube")).getBoolean("ok") && fake.posted.size() == writes, "DIAL size bound");
         fake.selected = false;
         expect(!tv.action(up).getBoolean("ok") && fake.posted.size() == writes, "Revoked selection");
     }
@@ -136,8 +148,15 @@ public final class NativeTest {
         fake.status = 302;
         rejects(() -> fake.tv().verify(), "No redirected control endpoint");
         fake.status = 200;
+        fake.encoding = "gzip";
+        rejects(() -> fake.tv().verify(), "No unexpected content encodings");
+        fake.encoding = "identity";
+        fake.length = 1048577;
+        rejects(() -> fake.tv().verify(), "Reject oversized body before reading it");
+        fake.length = -1;
         String ok = fake.version;
-        for (String s : new String[]{"{}", "[]", ok + "x", "{\"softwareversion\":\" \"}",
+        for (String s : new String[]{"{}", "[]", ok + "x", "{\"softwareversion\":\"demo\"}",
+                "{\"softwareversion\":\"" + new String(new char[128]).replace('\0', 'a') + "1\"}", "{\"softwareversion\":\" \"}",
                 "[[[[[[[[[[[[[[]]]]]]]]]]]]]]"}) {
             fake.version = s;
             rejects(() -> fake.tv().verify(), "Malformed or unrecognized device");
@@ -158,11 +177,23 @@ public final class NativeTest {
                 host + "/a b", host + "/\\", "https://ex%61mple.org/", "https://localhost/"})
             rejects(() -> tv.publicUrl(value, "web"), "Invalid URL must fail");
         rejects(() -> tv.publicUrl(host + "/movie.jpg", "video"), "Wrong media type");
+        for (String fields : new String[]{"?api_key=demo", "?API-Key=demo", "?%61ccess_token=demo",
+                "#id_token=demo", "#/login?password=demo", "?state=demo&code=demo",
+                "?X-Amz-Signature=demo", "?session_id=demo"}) {
+            rejects(() -> tv.publicUrl(host + fields, "web"), "Private URL blocked");
+            JSONObject denied = tv.action(op("media").put("kind", "image")
+                    .put("url", host + "/photo.jpg" + fields));
+            expect(!denied.getBoolean("ok") && "url".equals(denied.getString("code")),
+                    "Private media URL blocked");
+        }
+        expect(fake.posted.isEmpty(), "No transfers for rejected URLs");
         expect(fake.lookups == 0, "No hostname queries for invalid input");
         fake.privateAnswer = true;
         rejects(() -> tv.publicUrl(host, "web"), "Mixed private and public DNS answers");
         fake.privateAnswer = false;
         expect(host.equals(tv.publicUrl(host + ":443", "web")), "Normalize default port");
+        String publicLink = host + "/watch?v=demo&lang=tr#t=90";
+        expect(publicLink.equals(tv.publicUrl(publicLink, "web")), "Preserve public links");
         JSONObject result = tv.action(op("media").put("kind", "image")
                 .put("url", host + "/photo.jpg?x=1&y=2"));
         expect(result.getBoolean("ok") && fake.posted.size() == 2, "AVTransport set URI and play");
@@ -198,7 +229,24 @@ public final class NativeTest {
         }
     }
 
+    private static void bundledPage() throws Exception {
+        byte[] page = java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("app/src/main/assets/Kumanda.html"));
+        String policy = PagePolicy.forAsset(page);
+        String source = new String(page, StandardCharsets.UTF_8).split("<script>")[1].split("</script>")[0];
+        String digest = java.util.Base64.getEncoder().encodeToString(
+                java.security.MessageDigest.getInstance("SHA-256").digest(source.getBytes(StandardCharsets.UTF_8)));
+        expect(policy.contains("script-src 'sha256-" + digest + "';"), "Allow packaged script only");
+        expect(!policy.contains("script-src 'unsafe-inline'") && policy.contains("default-src 'none'"),
+                "Strict remote policy");
+        String test = "<script>one()</script>";
+        rejects(() -> PagePolicy.forAsset(new byte[0]), "Reject missing script");
+        rejects(() -> PagePolicy.forAsset((test + test).getBytes(StandardCharsets.UTF_8)),
+                "Reject another script");
+    }
+
     public static void main(String[] args) throws Exception {
+        bundledPage();
         compatibleDevice();
         rejectIncompatible();
         sharing();

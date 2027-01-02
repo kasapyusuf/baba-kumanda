@@ -35,9 +35,6 @@ import static io.github.babakumanda.Replies.success;
 
 public final class MainActivity extends Activity {
     private static final String PAGE = "https://salon.invalid/remote";
-    private static final String CSP = "default-src 'none'; script-src 'unsafe-inline'; "
-            + "style-src 'unsafe-inline'; img-src data:; font-src data:; "
-            + "frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
     private static final Pattern LINK = Pattern.compile("(?i)https?://[^\\s<>\\x00-\\x1f]+");
     private static final int PORT = 8787;
 
@@ -54,6 +51,8 @@ public final class MainActivity extends Activity {
     private boolean ready;
     private String shared = "";
     private String receiverPage;
+    private byte[] remotePage;
+    private String remotePolicy;
 
     // These fields are only accessed on the serial worker.
     private long verifiedGeneration = -1;
@@ -64,16 +63,24 @@ public final class MainActivity extends Activity {
     private LinkServer server;
     private String transferId, outcome;
 
+    private byte[] loadAsset(String name) throws IOException {
+        try (InputStream in = getAssets().open(name);
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            for (int n; (n = in.read(buffer)) != -1;) out.write(buffer, 0, n);
+            return out.toByteArray();
+        }
+    }
+
     @SuppressWarnings("deprecation") // Edge-to-edge support from API 30 through 34.
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         preferences = getSharedPreferences("remote", MODE_PRIVATE);
         selected = preferences.getString("tv", "");
-        try (InputStream in = getAssets().open("Receiver.html");
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[4096];
-            for (int n; (n = in.read(buffer)) != -1;) out.write(buffer, 0, n);
-            receiverPage = new String(out.toByteArray(), StandardCharsets.UTF_8);
+        try {
+            receiverPage = new String(loadAsset("Receiver.html"), StandardCharsets.UTF_8);
+            remotePage = loadAsset("Kumanda.html");
+            remotePolicy = PagePolicy.forAsset(remotePage);
         } catch (IOException missingAsset) {
             finish();
             return;
@@ -112,6 +119,9 @@ public final class MainActivity extends Activity {
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
+        // Do not include a shared URL or IP field in the activity saved-state bundle.
+        view.setSaveEnabled(false);
+        view.setSaveFromParentEnabled(false);
         view.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         CookieManager.getInstance().setAcceptCookie(false);
         // The bridge is exposed exclusively to a bundled page. No navigation,
@@ -125,13 +135,9 @@ public final class MainActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 if (r.isForMainFrame() && "GET".equals(r.getMethod()) && PAGE.equals(r.getUrl().toString())) {
-                    try {
-                        return new WebResourceResponse("text/html", "utf-8", 200, "OK",
-                                Collections.singletonMap("Content-Security-Policy", CSP),
-                                getAssets().open("Kumanda.html"));
-                    } catch (IOException ignored) {
-                        // Fail closed if the asset is missing.
-                    }
+                    return new WebResourceResponse("text/html", "utf-8", 200, "OK",
+                            Collections.singletonMap("Content-Security-Policy", remotePolicy),
+                            new ByteArrayInputStream(remotePage));
                 }
                 return new WebResourceResponse("text/plain", "utf-8", 403, "Blocked",
                         null, new ByteArrayInputStream(new byte[0]));

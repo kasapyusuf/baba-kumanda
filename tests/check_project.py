@@ -20,6 +20,15 @@ def require(check, what):
 manifest = ET.parse(APP / 'AndroidManifest.xml').getroot()
 app = manifest.find('application')
 require(app.get(NS + 'allowBackup') == 'false', 'disable backup of TV preferences')
+require(app.get(NS + 'fullBackupContent') == 'false', 'disable legacy full backup')
+require(app.get(NS + 'dataExtractionRules') == '@xml/data_extraction_rules', 'device transfer rules')
+rules = ET.parse(APP / 'res/xml/data_extraction_rules.xml').getroot()
+for section in ('cloud-backup', 'device-transfer'):
+    rule = rules.find(section)
+    require(rule is not None and not rule.findall('include'), section + ' exclusions only')
+    domains = {item.get('domain') for item in rule.findall('exclude') if item.get('path') == '.'}
+    require(domains == {'root', 'file', 'database', 'sharedpref', 'external',
+                        'device_root', 'device_file', 'device_database', 'device_sharedpref'}, section)
 required = {'android.permission.' + p for p in ('INTERNET', 'ACCESS_NETWORK_STATE')}
 require({p.get(NS+'name') for p in manifest.findall('uses-permission')} == required, 'permission set')
 require(not any(manifest.findall('uses-permission-sdk-23')), 'unexpected permissions')
@@ -56,6 +65,7 @@ if len(sys.argv) == 2:
         names = z.namelist()
         require(len(names) == len(set(names)), 'no duplicate entries')
         require('classes.dex' in names, 'dex present')
+        require('res/xml/data_extraction_rules.xml' in names, 'device transfer rules packaged')
         require(not any(n.endswith(('.key','.p12','.jks','.pem','.json','.log','.zip')) for n in names),
                 'no extra private files in APK')
 print('Project, assets and permissions OK' + (' (APK checked)' if len(sys.argv) == 2 else ''))

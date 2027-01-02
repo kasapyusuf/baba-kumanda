@@ -19,7 +19,7 @@ final class Replies {
             case "offline": text = "The TV did not respond."; break;
             case "unsupported": text = "This feature is not available on the selected TV."; break;
             case "busy": text = "Please wait for the previous action to finish."; break;
-            case "url": text = "Choose a public web or media URL."; break;
+            case "url": text = "Choose a public URL without passwords or access tokens."; break;
             default: text = "The request could not be completed."; break;
         }
         try {

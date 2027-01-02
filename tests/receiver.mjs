@@ -1,9 +1,10 @@
 // Exercise the old browser page with a fake, in-memory XHR transport.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { inlineScript } from './inline-script.mjs';
 import assert from 'node:assert/strict';
 const file = new URL('../app/src/main/assets/Receiver.html', import.meta.url);
-const template = readFileSync(file, 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const template = inlineScript(readFileSync(file, 'utf8'));
 function preview(lang, response) {
   const calls = [], nodes = {};
   const element = name => nodes[name] ||= {style:{},focus(){this.focused=true;}};

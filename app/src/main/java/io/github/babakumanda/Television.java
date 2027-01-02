@@ -16,6 +16,7 @@ import java.net.InetAddress;
 import java.util.function.BooleanSupplier;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -26,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.xml.sax.InputSource;
@@ -82,13 +84,23 @@ final class Television {
     }
 
     private static Element parseDocument(String response) throws Exception {
-        if (response.contains("<!DOCTYPE") || response.contains("<!ENTITY")) throw new IOException();
+        // Always enforce the protocol restriction before parsing, including on
+        // Android providers that lack Xerces-specific feature switches.
+        if (response.length() > 65536 || response.contains("<!DOCTYPE") ||
+                response.contains("<!ENTITY") || response.indexOf('\0') >= 0) throw new IOException();
         // A DIAL service description and a SOAP reply both have a small tag count.
         int tags = 0;
         for (int i = 0; i < response.length(); i++)
             if (response.charAt(i) == '<' && ++tags > 256) throw new IOException();
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);
+        factory.setValidating(false);
+        try {
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        } catch (ParserConfigurationException | UnsupportedOperationException unsupported) {
+            // Some Android providers only implement namespace/validation features.
+            // The DTD ban above and deny-all resolver below are still mandatory.
+        }
         factory.setExpandEntityReferences(false);
         DocumentBuilder parser = factory.newDocumentBuilder();
         parser.setEntityResolver((publicId, systemId) -> { throw new IOException(); });
@@ -194,8 +206,14 @@ final class Television {
 
     private String softwareVersion() throws Exception {
         String value = field(asObject(read("system/softwareversion")), "softwareversion").trim();
-        if (!value.matches("[A-Za-z0-9][A-Za-z0-9_ ./+:()-]{0,127}")
-                || !value.matches(".*[0-9].*") || (version != null && !version.equals(value)))
+        boolean hasDigit = false;
+        if (value.length() > 128) throw new UnsupportedOperationException();
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c >= '0' && c <= '9') { hasDigit = true; break; }
+        }
+        if (!hasDigit || !value.matches("[A-Za-z0-9][A-Za-z0-9_ ./+:()-]{0,127}")
+                || (version != null && !version.equals(value)))
             throw new UnsupportedOperationException();
         if (version != null) checkedAt = System.nanoTime();
         return value;
@@ -309,6 +327,8 @@ final class Television {
             conn.setInstanceFollowRedirects(false);
             conn.setUseCaches(false);
             conn.setRequestProperty("Connection", "close");
+            conn.setRequestProperty("Cache-Control", "no-store");
+            conn.setRequestProperty("Accept-Encoding", "identity");
             if (body != null) {
                 byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
                 conn.setRequestMethod("POST");
@@ -322,15 +342,21 @@ final class Television {
                     out.write(bytes);
                 }
             }
+            if (!selected.getAsBoolean() || Thread.currentThread().isInterrupted()) throw new IOException();
             int status=conn.getResponseCode();
-            if (status < 200 || status >= 300) throw new IOException();
+            if (status < 200 || status >= 300 || !selected.getAsBoolean() ||
+                    System.nanoTime() >= deadline) throw new IOException();
             if (body != null && soapAction == null) return "";
             int limit = port==DIAL_PORT ? 32768 : soapAction == null ? 1048576 : 65536;
+            String encoding = conn.getContentEncoding();
+            if ((encoding != null && !"identity".equalsIgnoreCase(encoding)) ||
+                    conn.getContentLengthLong() > limit) throw new IOException();
             try (InputStream in = conn.getInputStream()) {
                 ByteArrayOutputStream buf = new ByteArrayOutputStream();
                 byte[] chunk = new byte[8192];
                 for (int n; (n = in.read(chunk)) != -1;) {
-                    if (buf.size() + n > limit || System.nanoTime() >= deadline || !selected.getAsBoolean()) throw new IOException();
+                    if (buf.size() + n > limit || System.nanoTime() >= deadline || !selected.getAsBoolean()
+                            || Thread.currentThread().isInterrupted()) throw new IOException();
                     buf.write(chunk, 0, n);
                 }
                 return new String(buf.toByteArray(), StandardCharsets.UTF_8);
@@ -349,6 +375,32 @@ final class Television {
         }
     }
 
+    // Known credential fields must not cross the cleartext TV link. Check names
+    // before DNS and leave ordinary query values and playback timestamps intact.
+    private static boolean containsCredentials(String fields) throws IOException {
+        if (fields == null) return false;
+        boolean code = false, state = false;
+        for (String field : fields.split("[?&;]")) {
+            int equals = field.indexOf('=');
+            if (equals <= 0) continue;
+            String name = URLDecoder.decode(field.substring(0, equals), "UTF-8")
+                    .trim().toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
+            switch (name) {
+                case "token": case "accesstoken": case "idtoken": case "refreshtoken":
+                case "authtoken": case "oauthtoken": case "resettoken": case "sessionid":
+                case "apikey": case "clientsecret": case "authorization":
+                case "password": case "passwd": case "signature": case "sig":
+                case "xamzsignature": case "xamzcredential": case "xamzsecuritytoken":
+                case "xgoogsignature": case "xgoogcredential":
+                    return true;
+                case "code": code = true; break;
+                case "state": state = true; break;
+                default: break;
+            }
+        }
+        return code && state;
+    }
+
     private String validate(String input, String kind) throws Exception {
         if (input == null || input.isEmpty() || input.length() > 1600 ||
                 !("web".equals(kind) || "image".equals(kind) || "video".equals(kind))) throw new IOException();
@@ -358,6 +410,8 @@ final class Television {
                     Character.getType(ch) == Character.FORMAT || ch == '\\') throw new IOException();
         }
         URI uri = new URI(input);
+        if (containsCredentials(uri.getRawQuery()) || containsCredentials(uri.getRawFragment()))
+            throw new IOException();
         String authority = uri.getRawAuthority();
         String scheme = uri.getScheme();
         if ((! "http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) || authority == null

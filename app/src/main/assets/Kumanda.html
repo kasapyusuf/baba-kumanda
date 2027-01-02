@@ -478,7 +478,7 @@ const strings = {
  offline: ['TV’ye ulaşılamıyor. TV’yi ve Wi-Fi bağlantısını kontrol et.','TV unreachable. Check power and Wi-Fi.','无法连接电视。请检查电源和 Wi-Fi。'],
  unsupported: ['TV bu özelliği desteklemiyor olabilir.','This TV may not support this feature.','此电视可能不支持该功能。'],
  busy: ['Önceki işlem tamamlanıyor.','Finishing the previous action.','正在完成上一步操作。'],
- url: ['Herkese açık bir web adresi gir.','Enter a public web address.','请输入公开网页地址。'],
+ url: ['Parola veya erişim anahtarı içermeyen, herkese açık bir adres gir.','Enter a public URL without passwords or access tokens.','请输入不含密码或访问令牌的公开网址。'],
  failed: ['İşlem doğrulanamadı. TV’yi ve bağlantıyı kontrol et.','Could not confirm the action. Check the TV and connection.','未能确认操作。请检查电视和网络连接。'],
  ok: ['TV bağlı','Connected','已连接'],
  off: ['Çevrimdışı','Offline','未连接'],
@@ -862,7 +862,7 @@ function settings(){
  const b=dialog(t('settings'));
  const list=document.createElement('select');localeSelect(list);
  const row=block('div','between','');row.append(block('label','',t('language')),list);
- b.append(row,block('p','sub','Baba Kumanda · 1.0.0-beta.2\n'+ip));
+ b.append(row,block('p','sub','Baba Kumanda · 1.0.0-beta.3\n'+ip));
  b.append(button(t('connection'),'tv',()=>{close();connect(ip);},'primary'));
  b.append(button(t('switchTV'),'search',()=>{
   if(pending||busy||sending||selecting){notice(t('busy'));return;}
